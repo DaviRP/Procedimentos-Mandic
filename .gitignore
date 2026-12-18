@@ -1,4 +1,10 @@
-# Integração lake Mandic: credencial e dados pessoais nunca vão para o git
+# datalake (antiga "Integração lake Mandic"): credencial e dados pessoais nunca vão para o git
+datalake/*.json
+datalake/*.csv
+datalake/saida_parquet/
+datalake/.venv/
+datalake/dados_csv/
+datalake/.env
 Integração lake Mandic/*.json
 Integração lake Mandic/*.csv
 Integração lake Mandic/saida_parquet/

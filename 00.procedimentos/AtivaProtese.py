@@ -16,11 +16,11 @@ from selenium.webdriver.common.keys import Keys
 # Em TODOS os procedimentos da planilha: grava a coluna de observação em "Observações"
 # e em "Orientações pré e pós-procedimento" (CKEditor), marca "Prótese" (controla-protese)
 # quando Protese = "Sim" e salva
-ARQUIVO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Template Procedimentos, Grupos e Produtos(CAMPINAS).xlsx")
+ARQUIVO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Template Procedimentos, Grupos e Produtos(Rio de Janeiro).xlsx")
 ABA = "Procedimentos"
 COLUNA_STATUS = "Status Atualizacao"
 COLUNA_OBSERVACAO = "Observação (Máx. 500 caracteres)"
-CLINICA = "CAMPINAS - GRUPO MANDIC"
+CLINICA = "RIO DE JANEIRO - GRUPO MANDIC"
 
 URL_BASE = "https://app.clinicanasnuvens.com.br"
 URL_LISTA = f"{URL_BASE}/procedimentos"

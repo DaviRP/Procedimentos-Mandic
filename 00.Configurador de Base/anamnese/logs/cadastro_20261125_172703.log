@@ -1,0 +1,919 @@
+17:27:03 321 pergunta(s) a cadastrar na clínica 'SÃO PAULO - GRUPO MANDIC'.
+17:27:03 Modo headless: o Chrome roda sem abrir janela.
+17:27:06 Abrindo página de login...
+17:27:15 E-mail preenchido, avançando para senha...
+17:27:20 Login realizado com sucesso.
+17:27:30 Clínica 'SÃO PAULO - GRUPO MANDIC' selecionada.
+17:27:30 
+[1/321] Condultas terapêuticas:
+17:27:37   Nome e tipo (Descritiva curta) preenchidos.
+17:27:37   Observação: Não | Obrigatória: Não
+17:27:44   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:27:44   Média 13.8s/pergunta — ETA 73.5 min
+17:27:44 
+[2/321] Hipóteses diagnóstica (sindrômica, topográfica, fatores de risco)
+17:27:51   Nome e tipo (Descritiva curta) preenchidos.
+17:27:51   Observação: Não | Obrigatória: Não
+17:27:57   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:27:57   Média 13.7s/pergunta — ETA 72.8 min
+17:27:57 
+[3/321] Padrão de Abertura-Fechamento (Complementar; Escolha todos que se aplicarem)
+17:28:04   Nome e tipo (Múltipla escolha) preenchidos.
+17:28:05   Observação: Não | Obrigatória: Não
+17:28:06   Alternativas: Reto, Desvio Corrigido, Direita, Esquerda
+17:28:12   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:28:13   Média 14.2s/pergunta — ETA 75.0 min
+17:28:13 
+[4/321] Localização da Cefaléia: Últimos 30 Dias (Marque tudo o que se aplica)
+17:28:20   Nome e tipo (Múltipla escolha) preenchidos.
+17:28:20   Observação: Sim | Obrigatória: Não
+17:28:21   Alternativas: Nenhuma, Temporal, Outras
+17:28:28   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:28:28   Média 14.4s/pergunta — ETA 76.3 min
+17:28:28 
+[5/321] Local da Dor: Últimos 30 dias (Marque tudo o que se aplica) - Lado Esquerdo
+17:28:35   Nome e tipo (Múltipla escolha) preenchidos.
+17:28:35   Observação: Não | Obrigatória: Não
+17:28:35   Alternativas: Nenhuma, Temporal, Outro M. Mast., Estruturas, Masséter, ATM, Não Mast.
+17:28:42   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:28:42   Média 14.4s/pergunta — ETA 75.8 min
+17:28:42 
+[6/321] Local da Dor: Últimos 30 dias (Marque tudo o que se aplica) - Lado Direito
+17:28:49   Nome e tipo (Múltipla escolha) preenchidos.
+17:28:49   Observação: Não | Obrigatória: Não
+17:28:51   Alternativas: Nenhuma, Temporal, Outro M. Mast., Estruturas, Masséter, ATM, Não Mast.
+17:28:58   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:28:58   Média 14.6s/pergunta — ETA 76.7 min
+17:28:58 
+[7/321] História Pregressa da Moléstia Atual (HPMA)- (Caracterize os fatos que se relacionam a ( queixa(s) atual ( em ordem cronológica de ocorrência, detalhando cada aspecto diretamente relacionado à queixa.
+17:29:05   Nome e tipo (Descritiva longa) preenchidos.
+17:29:05   Observação: Não | Obrigatória: Não
+17:29:12   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:29:12   Média 14.5s/pergunta — ETA 76.0 min
+17:29:12 
+[8/321] O paciente foi encaminhado por:
+17:29:19   Nome e tipo (Descritiva curta) preenchidos.
+17:29:19   Observação: Não | Obrigatória: Não
+17:29:25   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:29:26   Média 14.4s/pergunta — ETA 75.3 min
+17:29:26 
+[9/321] O que deixou de fazer por causa dessa queixa?
+17:29:32   Nome e tipo (Descritiva curta) preenchidos.
+17:29:32   Observação: Não | Obrigatória: Não
+17:29:39   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:29:39   Média 14.3s/pergunta — ETA 74.6 min
+17:29:39 
+[10/321] Quantos tratamentos você foi submetido?
+17:29:46   Nome e tipo (Descritiva curta) preenchidos.
+17:29:46   Observação: Não | Obrigatória: Não
+17:29:53   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:29:53   Média 14.3s/pergunta — ETA 73.9 min
+17:29:53 
+[11/321] Prognóstico:
+17:30:00   Nome e tipo (Descritiva curta) preenchidos.
+17:30:00   Observação: Não | Obrigatória: Não
+17:30:06   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:30:07   Média 14.2s/pergunta — ETA 73.5 min
+17:30:07 
+[12/321] Diagnóstico final:
+17:30:13   Nome e tipo (Descritiva curta) preenchidos.
+17:30:13   Observação: Não | Obrigatória: Não
+17:30:20   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:30:20   Média 14.2s/pergunta — ETA 73.0 min
+17:30:20 
+[13/321] Resultados de exames:
+17:30:27   Nome e tipo (Descritiva curta) preenchidos.
+17:30:27   Observação: Não | Obrigatória: Não
+17:30:34   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:30:34   Média 14.1s/pergunta — ETA 72.5 min
+17:30:34 
+[14/321] Exames complementares:
+17:30:41   Nome e tipo (Descritiva curta) preenchidos.
+17:30:41   Observação: Não | Obrigatória: Não
+17:30:47   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:30:48   Média 14.1s/pergunta — ETA 72.2 min
+17:30:48 
+[15/321] Hipóteses de diagnósticos:
+17:30:55   Nome e tipo (Descritiva curta) preenchidos.
+17:30:55   Observação: Não | Obrigatória: Não
+17:31:01   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:31:02   Média 14.1s/pergunta — ETA 71.9 min
+17:31:02 
+[16/321] Lesão Fundamental, forma, limites, cor, tamanho, base, consistência, textura, contorno, bordas, número, localização:
+17:31:09   Nome e tipo (Descritiva curta) preenchidos.
+17:31:09   Observação: Não | Obrigatória: Não
+17:31:15   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:31:15   Média 14.1s/pergunta — ETA 71.5 min
+17:31:15 
+[17/321] Estado geral: (biótipo, Peso x Altura, ambulação, postura, respiração:
+17:31:22   Nome e tipo (Descritiva curta) preenchidos.
+17:31:22   Observação: Não | Obrigatória: Não
+17:31:29   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:31:29   Média 14.0s/pergunta — ETA 71.1 min
+17:31:29 
+[18/321] Hábitos e vícios:
+17:31:36   Nome e tipo (Descritiva curta) preenchidos.
+17:31:36   Observação: Não | Obrigatória: Não
+17:31:42   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:31:42   Média 14.0s/pergunta — ETA 70.8 min
+17:31:42 
+[19/321] Antecedentes mórbidos:
+17:31:49   Nome e tipo (Descritiva curta) preenchidos.
+17:31:49   Observação: Não | Obrigatória: Não
+17:31:56   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:31:56   Média 14.0s/pergunta — ETA 70.5 min
+17:31:56 
+[20/321] Antecedentes familiares:
+17:32:03   Nome e tipo (Descritiva curta) preenchidos.
+17:32:03   Observação: Não | Obrigatória: Não
+17:32:10   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:32:10   Média 14.0s/pergunta — ETA 70.2 min
+17:32:10 
+[21/321] História da doença atual:
+17:32:17   Nome e tipo (Descritiva curta) preenchidos.
+17:32:17   Observação: Não | Obrigatória: Não
+17:32:23   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:32:24   Média 14.0s/pergunta — ETA 69.9 min
+17:32:24 
+[22/321] OBSERVAÇÕES DE ENFERMAGEM:
+17:32:30   Nome e tipo (Descritiva curta) preenchidos.
+17:32:31   Observação: Não | Obrigatória: Não
+17:32:37   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:32:37   Média 14.0s/pergunta — ETA 69.6 min
+17:32:37 
+[23/321] Medicações pré-operatórias: informe o medicamento, a dose e o horário.
+17:32:44   Nome e tipo (Objetiva) preenchidos.
+17:32:44   Observação: Sim | Obrigatória: Não
+17:32:45   Alternativas: Administrado, Não administrado
+17:32:52   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:32:52   Média 14.0s/pergunta — ETA 69.5 min
+17:32:52 
+[24/321] Glicemia capilar mg/dL
+17:33:00   Nome e tipo (Descritiva curta) preenchidos.
+17:33:00   Observação: Não | Obrigatória: Não
+17:33:07   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:33:07   Média 14.0s/pergunta — ETA 69.5 min
+17:33:07 
+[25/321] Temperatura °C
+17:33:14   Nome e tipo (Descritiva curta) preenchidos.
+17:33:14   Observação: Não | Obrigatória: Não
+17:33:21   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:33:21   Média 14.0s/pergunta — ETA 69.3 min
+17:33:21 
+[26/321] Saturação de oxigênio (SpO₂) %
+17:33:28   Nome e tipo (Descritiva curta) preenchidos.
+17:33:28   Observação: Não | Obrigatória: Não
+17:33:35   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:33:35   Média 14.0s/pergunta — ETA 69.0 min
+17:33:35 
+[27/321] Frequência cardíaca (FC) - bpm
+17:33:42   Nome e tipo (Descritiva curta) preenchidos.
+17:33:42   Observação: Não | Obrigatória: Não
+17:33:49   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:33:49   Média 14.0s/pergunta — ETA 68.7 min
+17:33:49 
+[28/321] Pressão arterial (PA)- mmHg
+17:33:56   Nome e tipo (Descritiva curta) preenchidos.
+17:33:56   Observação: Não | Obrigatória: Não
+17:34:02   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:34:02   Média 14.0s/pergunta — ETA 68.4 min
+17:34:02 
+[29/321] Procedimento cirúrgico:
+17:34:09   Nome e tipo (Descritiva curta) preenchidos.
+17:34:09   Observação: Não | Obrigatória: Não
+17:34:16   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:34:16   Média 14.0s/pergunta — ETA 68.1 min
+17:34:16 
+[30/321] Exame Clínico - Natureza da dor:
+17:34:22   Nome e tipo (Objetiva) preenchidos.
+17:34:23   Observação: Sim | Obrigatória: Não
+17:34:24   Alternativas: Espontânea, Provocada, Irradiada
+17:34:30   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:34:30   Média 14.0s/pergunta — ETA 67.9 min
+17:34:30 
+[31/321] Exame Clínico - Teste de sensibilidade:
+17:34:37   Nome e tipo (Objetiva) preenchidos.
+17:34:38   Observação: Sim | Obrigatória: Não
+17:34:39   Alternativas: Negativo, Positivo, Exacerbado, Aliviado
+17:34:46   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:34:46   Média 14.1s/pergunta — ETA 67.9 min
+17:34:46 
+[32/321] Exame Clínico - Percussão horizontal:
+17:34:52   Nome e tipo (Objetiva) preenchidos.
+17:34:53   Observação: Sim | Obrigatória: Não
+17:34:53   Alternativas: Negativa, Positiva
+17:35:00   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:35:00   Média 14.1s/pergunta — ETA 67.8 min
+17:35:00 
+[33/321] Exame Clínico - Percussão vertical:
+17:35:09   Nome e tipo (Objetiva) preenchidos.
+17:35:09   Observação: Sim | Obrigatória: Não
+17:35:10   Alternativas: Negativa, Positiva
+17:35:17   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:35:17   Média 14.1s/pergunta — ETA 67.9 min
+17:35:17 
+[34/321] Exame Clínico - Condição periodontal:
+17:35:23   Nome e tipo (Objetiva) preenchidos.
+17:35:24   Observação: Sim | Obrigatória: Não
+17:35:25   Alternativas: Ausência de bolsa periodontal, Presença de bolsa periodontal
+17:35:32   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:35:32   Média 14.2s/pergunta — ETA 67.8 min
+17:35:32 
+[35/321] Exame Clínico - Características da gengiva e mucosa:
+17:35:39   Nome e tipo (Objetiva) preenchidos.
+17:35:39   Observação: Sim | Obrigatória: Não
+17:35:41   Alternativas: Normal, Modificada, Edema localizado, Edema difuso, Fístula intraoral, Fístula extraoral
+17:35:48   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:35:48   Média 14.2s/pergunta — ETA 67.8 min
+17:35:48 
+[36/321] Exame Clínico - Mobilidade dental:
+17:35:55   Nome e tipo (Objetiva) preenchidos.
+17:35:55   Observação: Sim | Obrigatória: Não
+17:35:56   Alternativas: Ausente, Presente
+17:36:03   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:36:03   Média 14.2s/pergunta — ETA 67.6 min
+17:36:03 
+[37/321] Exame Clínico - Palpação apical:
+17:36:10   Nome e tipo (Objetiva) preenchidos.
+17:36:10   Observação: Sim | Obrigatória: Não
+17:36:10   Alternativas: Negativa, Positiva
+17:36:17   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:36:17   Média 14.2s/pergunta — ETA 67.4 min
+17:36:17 
+[38/321] Exame Clínico - Palpação coronária:
+17:36:24   Nome e tipo (Objetiva) preenchidos.
+17:36:24   Observação: Sim | Obrigatória: Não
+17:36:24   Alternativas: Negativa, Positiva
+17:36:31   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:36:31   Média 14.2s/pergunta — ETA 67.1 min
+17:36:31 
+[39/321] Exame Clínico - Coloração da coroa:
+17:36:38   Nome e tipo (Objetiva) preenchidos.
+17:36:38   Observação: Sim | Obrigatória: Não
+17:36:39   Alternativas: Normal, Modificada
+17:36:46   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:36:46   Média 14.3s/pergunta — ETA 67.0 min
+17:36:46 
+[40/321] Exame Clínico - Condição da coroa:
+17:36:52   Nome e tipo (Objetiva) preenchidos.
+17:36:53   Observação: Sim | Obrigatória: Não
+17:36:54   Alternativas: Íntegra, Ponte fixa, Restauração em resina, Coroa provisória, Restauração em amálgama, IRM, Onlay/Inlay, Fratura de coroa, Fratura de raiz
+17:37:01   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:37:01   Média 14.3s/pergunta — ETA 66.9 min
+17:37:01 
+[41/321] Sente dor de cabeça constante?
+17:37:08   Nome e tipo (Objetiva) preenchidos.
+17:37:09   Observação: Sim | Obrigatória: Sim
+17:37:09   Alternativas: Sim, Não
+17:37:16   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:37:16   Média 14.3s/pergunta — ETA 66.7 min
+17:37:16 
+[42/321] Avaliação Bucal - Outras observações:
+17:37:22   Nome e tipo (Descritiva curta) preenchidos.
+17:37:22   Observação: Não | Obrigatória: Não
+17:37:29   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:37:29   Média 14.3s/pergunta — ETA 66.3 min
+17:37:29 
+[43/321] Avaliação Bucal - Condição da musculatura orofacial:
+17:37:36   Nome e tipo (Objetiva) preenchidos.
+17:37:37   Observação: Sim | Obrigatória: Sim
+17:37:37   Alternativas: Normal, Hipertônica, Hipotônica
+17:37:44   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:37:44   Média 14.3s/pergunta — ETA 66.2 min
+17:37:44 
+[44/321] Condição dos freios (labial e lingual):
+17:37:51   Nome e tipo (Objetiva) preenchidos.
+17:37:52   Observação: Sim | Obrigatória: Sim
+17:37:52   Alternativas: Normal, Curto, Alterado, Não avaliado
+17:37:59   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:37:59   Média 14.3s/pergunta — ETA 66.0 min
+17:37:59 
+[45/321] Avaliação Bucal - Condição do palato duro:
+17:38:06   Nome e tipo (Objetiva) preenchidos.
+17:38:07   Observação: Sim | Obrigatória: Sim
+17:38:08   Alternativas: Normal, Alto, Raso, Fissura
+17:38:14   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:38:14   Média 14.3s/pergunta — ETA 65.9 min
+17:38:14 
+[46/321] Avaliação Bucal - Condição da língua:
+17:38:21   Nome e tipo (Objetiva) preenchidos.
+17:38:22   Observação: Sim | Obrigatória: Sim
+17:38:23   Alternativas: Normal, Macroglossia, Microglossia, Outras alterações
+17:38:29   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:38:29   Média 14.3s/pergunta — ETA 65.7 min
+17:38:29 
+[47/321] Avaliação Bucal - Classificação da oclusão:
+17:38:36   Nome e tipo (Objetiva) preenchidos.
+17:38:37   Observação: Sim | Obrigatória: Sim
+17:38:38   Alternativas: Classe I, Classe II, Classe III, Não avaliada
+17:38:44   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:38:44   Média 14.3s/pergunta — ETA 65.5 min
+17:38:44 
+[48/321] Avaliação Bucal - Estado geral da mucosa oral:
+17:38:51   Nome e tipo (Objetiva) preenchidos.
+17:38:52   Observação: Sim | Obrigatória: Sim
+17:38:53   Alternativas: Normal, Alterada
+17:38:59   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:38:59   Média 14.4s/pergunta — ETA 65.3 min
+17:38:59 
+[49/321] Avaliação Bucal - Tipo de respiração:
+17:39:06   Nome e tipo (Objetiva) preenchidos.
+17:39:07   Observação: Sim | Obrigatória: Sim
+17:39:07   Alternativas: Nasal, Bucal, Mista
+17:39:14   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:39:14   Média 14.4s/pergunta — ETA 65.1 min
+17:39:14 
+[50/321] Presença de mobilidade dental?
+17:39:21   Nome e tipo (Objetiva) preenchidos.
+17:39:21   Observação: Sim | Obrigatória: Sim
+17:39:22   Alternativas: Sim, Não
+17:39:29   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:39:29   Média 14.4s/pergunta — ETA 64.9 min
+17:39:29 
+[51/321] Presença de tártaro?
+17:39:36   Nome e tipo (Objetiva) preenchidos.
+17:39:36   Observação: Sim | Obrigatória: Sim
+17:39:37   Alternativas: Sim, Não
+17:39:44   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:39:44   Média 14.4s/pergunta — ETA 64.7 min
+17:39:44 
+[52/321] Avaliação Bucal - Condição da higiene oral:
+17:39:51   Nome e tipo (Objetiva) preenchidos.
+17:39:51   Observação: Sim | Obrigatória: Sim
+17:39:53   Alternativas: Ótima, Boa, Regular, Ruim, Péssima
+17:39:59   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:39:59   Média 14.4s/pergunta — ETA 64.6 min
+17:39:59 
+[53/321] Avaliação Bucal - Presença de halitose?
+17:40:06   Nome e tipo (Objetiva) preenchidos.
+17:40:07   Observação: Sim | Obrigatória: Sim
+17:40:07   Alternativas: Sim, Não
+17:40:14   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:40:14   Média 14.4s/pergunta — ETA 64.4 min
+17:40:14 
+[54/321] Avaliação Bucal - Tipo de dentição:
+17:40:21   Nome e tipo (Objetiva) preenchidos.
+17:40:21   Observação: Sim | Obrigatória: Sim
+17:40:22   Alternativas: Decídua, Mista, Permanente
+17:40:28   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:40:28   Média 14.4s/pergunta — ETA 64.1 min
+17:40:28 
+[55/321] Avaliação Bucal - Presença de agenesia dental (ausência congênita de dente)?
+17:40:35   Nome e tipo (Objetiva) preenchidos.
+17:40:36   Observação: Sim | Obrigatória: Sim
+17:40:36   Alternativas: Sim, Não
+17:40:43   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:40:43   Média 14.4s/pergunta — ETA 63.9 min
+17:40:43 
+[56/321] Avaliação Bucal - Presença de dente supranumerário?
+17:40:50   Nome e tipo (Objetiva) preenchidos.
+17:40:51   Observação: Sim | Obrigatória: Sim
+17:40:51   Alternativas: Sim, Não
+17:40:57   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:40:57   Média 14.4s/pergunta — ETA 63.7 min
+17:40:57 
+[57/321] Avaliação Bucal - Presença de prótese dental?
+17:41:04   Nome e tipo (Objetiva) preenchidos.
+17:41:04   Observação: Não | Obrigatória: Sim
+17:41:05   Alternativas: Sim, Não
+17:41:12   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:41:12   Média 14.4s/pergunta — ETA 63.4 min
+17:41:12 
+[58/321] Avaliação Bucal - Presença de aparelho ortodôntico?
+17:41:19   Nome e tipo (Objetiva) preenchidos.
+17:41:19   Observação: Sim | Obrigatória: Sim
+17:41:20   Alternativas: Sim, Não
+17:41:27   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:41:27   Média 14.4s/pergunta — ETA 63.3 min
+17:41:27 
+[59/321] Avaliação Bucal - Diastemas (espaços entre os dentes)?
+17:41:34   Nome e tipo (Objetiva) preenchidos.
+17:41:34   Observação: Sim | Obrigatória: Sim
+17:41:36   Alternativas: Sim, Não
+17:41:42   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:41:42   Média 14.4s/pergunta — ETA 63.1 min
+17:41:42 
+[60/321] Quem é o responsável pela higiene bucal?
+17:41:49   Nome e tipo (Objetiva) preenchidos.
+17:41:50   Observação: Sim | Obrigatória: Sim
+17:41:51   Alternativas: O próprio paciente, Pais, Responsável legal, Cuidador, Outra pessoa
+17:41:58   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:41:58   Média 14.5s/pergunta — ETA 62.9 min
+17:41:58 
+[61/321] Necessita de ajuda para realizar a higiene bucal?
+17:42:05   Nome e tipo (Objetiva) preenchidos.
+17:42:05   Observação: Sim | Obrigatória: Sim
+17:42:06   Alternativas: Não necessita, Necessita de supervisão, Necessita de ajuda parcial, Necessita de ajuda total
+17:42:13   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:42:13   Média 14.5s/pergunta — ETA 62.7 min
+17:42:13 
+[62/321] Com que frequência utiliza fio dental?
+17:42:20   Nome e tipo (Objetiva) preenchidos.
+17:42:21   Observação: Sim | Obrigatória: Sim
+17:42:22   Alternativas: Não utiliza, Diariamente, Algumas vezes por semana, Raramente
+17:42:29   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:42:29   Média 14.5s/pergunta — ETA 62.6 min
+17:42:29 
+[63/321] História Odontológica - O que dificulta a escovação?
+17:42:35   Nome e tipo (Descritiva curta) preenchidos.
+17:42:35   Observação: Não | Obrigatória: Não
+17:42:42   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:42:42   Média 14.5s/pergunta — ETA 62.3 min
+17:42:42 
+[64/321] Com que frequência realiza a escovação dental?
+17:42:49   Nome e tipo (Objetiva) preenchidos.
+17:42:50   Observação: Sim | Obrigatória: Sim
+17:42:52   Alternativas: Não realiza, 1 vez ao dia, 2 vezes ao dia, 3 vezes ao dia, 4 ou mais vezes ao dia
+17:42:59   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:42:59   Média 14.5s/pergunta — ETA 62.2 min
+17:42:59 
+[65/321] Quando foi sua última visita ao dentista?
+17:43:06   Nome e tipo (Objetiva) preenchidos.
+17:43:06   Observação: Sim | Obrigatória: Sim
+17:43:07   Alternativas: Há menos de 6 meses, Entre 6 meses e 1 ano, Entre 1 e 2 anos, Há mais de 2 anos, Nunca foi ao dentista
+17:43:14   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:43:14   Média 14.5s/pergunta — ETA 62.0 min
+17:43:14 
+[66/321] História Odontológica - Sofreu algum trauma nos dentes anteriores? Se sim, quando?
+17:43:21   Nome e tipo (Objetiva) preenchidos.
+17:43:22   Observação: Sim | Obrigatória: Sim
+17:43:22   Alternativas: Sim, Não, Não se aplica
+17:43:29   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:43:29   Média 14.5s/pergunta — ETA 61.7 min
+17:43:29 
+[67/321] História Odontológica - Possui herpes frequente?
+17:43:36   Nome e tipo (Objetiva) preenchidos.
+17:43:36   Observação: Sim | Obrigatória: Sim
+17:43:37   Alternativas: Sim, Não, Não sei
+17:43:43   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:43:44   Média 14.5s/pergunta — ETA 61.5 min
+17:43:44 
+[68/321] História Odontológica - Possui aftas frequentes?
+17:43:50   Nome e tipo (Objetiva) preenchidos.
+17:43:51   Observação: Sim | Obrigatória: Sim
+17:43:52   Alternativas: Sim, Não, Não sei
+17:43:59   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:43:59   Média 14.5s/pergunta — ETA 61.3 min
+17:43:59 
+[69/321] Recebeu aplicação tópica de flúor?
+17:44:06   Nome e tipo (Objetiva) preenchidos.
+17:44:07   Observação: Sim | Obrigatória: Sim
+17:44:07   Alternativas: Sim, Não, Não sei
+17:44:14   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:44:14   Média 14.5s/pergunta — ETA 61.1 min
+17:44:14 
+[70/321] História Odontológica - Já foi submetido a tratamento odontológico com anestesia geral? Quando? Onde? Por quê?
+17:44:21   Nome e tipo (Objetiva) preenchidos.
+17:44:21   Observação: Sim | Obrigatória: Sim
+17:44:22   Alternativas: Sim, Não, Não se aplica
+17:44:28   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:44:28   Média 14.5s/pergunta — ETA 60.9 min
+17:44:28 
+[71/321] História Odontológica - Teve alguma reação à anestesia? Qual?
+17:44:35   Nome e tipo (Objetiva) preenchidos.
+17:44:36   Observação: Sim | Obrigatória: Sim
+17:44:37   Alternativas: Sim, Não, Não se aplica
+17:44:43   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:44:43   Média 14.6s/pergunta — ETA 60.6 min
+17:44:43 
+[72/321] História Odontológica - Foi submetido à anestesia local para tratamento odontológico?
+17:44:51   Nome e tipo (Objetiva) preenchidos.
+17:44:51   Observação: Sim | Obrigatória: Sim
+17:44:53   Alternativas: Sim, Não, Não se aplica
+17:45:00   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:45:00   Média 14.6s/pergunta — ETA 60.5 min
+17:45:00 
+[73/321] História Odontológica - Concluiu o tratamento?
+17:45:07   Nome e tipo (Objetiva) preenchidos.
+17:45:07   Observação: Sim | Obrigatória: Sim
+17:45:08   Alternativas: Sim, Não, Não se aplica
+17:45:15   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:45:15   Média 14.6s/pergunta — ETA 60.3 min
+17:45:15 
+[74/321] História Odontológica - Permitiu o tratamento?
+17:45:22   Nome e tipo (Objetiva) preenchidos.
+17:45:22   Observação: Não | Obrigatória: Sim
+17:45:23   Alternativas: Sim, Não, Parcialmente
+17:45:30   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:45:30   Média 14.6s/pergunta — ETA 60.1 min
+17:45:30 
+[75/321] História Odontológica - Quando foi sua última visita ao dentista? Por quê?
+17:45:37   Nome e tipo (Data) preenchidos.
+17:45:37   Observação: Sim | Obrigatória: Sim
+17:45:44   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:45:44   Média 14.6s/pergunta — ETA 59.8 min
+17:45:44 
+[76/321] História Odontológica - Queixa principal
+17:45:51   Nome e tipo (Descritiva curta) preenchidos.
+17:45:51   Observação: Não | Obrigatória: Sim
+17:45:58   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:45:58   Média 14.6s/pergunta — ETA 59.5 min
+17:45:58 
+[77/321] Dieta – O(a) paciente acorda durante a noite para se alimentar? Se sim, o que costuma comer?
+17:46:05   Nome e tipo (Objetiva) preenchidos.
+17:46:06   Observação: Sim | Obrigatória: Sim
+17:46:06   Alternativas: Sim, Não
+17:46:12   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:46:13   Média 14.6s/pergunta — ETA 59.3 min
+17:46:13 
+[78/321] Dieta – O(a) paciente ingere líquidos com frequência? Se sim, quais?
+17:46:20   Nome e tipo (Objetiva) preenchidos.
+17:46:20   Observação: Sim | Obrigatória: Sim
+17:46:21   Alternativas: Sim, Não, Não sei
+17:46:27   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:46:27   Média 14.6s/pergunta — ETA 59.1 min
+17:46:27 
+[79/321] Dieta – O(a) paciente prefere alimentos doces ou salgados?
+17:46:35   Nome e tipo (Objetiva) preenchidos.
+17:46:35   Observação: Sim | Obrigatória: Sim
+17:46:35   Alternativas: Doce, Salgado
+17:46:42   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:46:42   Média 14.6s/pergunta — ETA 58.8 min
+17:46:42 
+[80/321] Dieta – Qual é o alimento mais consumido pelo(a) paciente?
+17:46:49   Nome e tipo (Descritiva curta) preenchidos.
+17:46:50   Observação: Não | Obrigatória: Sim
+17:46:56   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:46:57   Média 14.6s/pergunta — ETA 58.6 min
+17:46:57 
+[81/321] Dieta – Qual é a consistência dos alimentos ingeridos pelo(a) paciente?
+17:47:03   Nome e tipo (Descritiva curta) preenchidos.
+17:47:04   Observação: Não | Obrigatória: Sim
+17:47:10   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:47:10   Média 14.6s/pergunta — ETA 58.3 min
+17:47:10 
+[82/321] Dieta – O(a) paciente consegue se alimentar sozinho(a)?
+17:47:17   Nome e tipo (Objetiva) preenchidos.
+17:47:18   Observação: Sim | Obrigatória: Sim
+17:47:19   Alternativas: Sim, Não, Não sei
+17:47:26   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:47:26   Média 14.6s/pergunta — ETA 58.1 min
+17:47:26 
+[83/321] Dieta – O(a) paciente consegue engolir os alimentos?
+17:47:33   Nome e tipo (Objetiva) preenchidos.
+17:47:34   Observação: Sim | Obrigatória: Sim
+17:47:35   Alternativas: Sim, Não, Não sei
+17:47:41   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:47:41   Média 14.6s/pergunta — ETA 57.9 min
+17:47:41 
+[84/321] Dieta – O(a) paciente consegue mastigar os alimentos?
+17:47:49   Nome e tipo (Objetiva) preenchidos.
+17:47:49   Observação: Sim | Obrigatória: Sim
+17:47:50   Alternativas: Sim, Não, Não sei
+17:47:57   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:47:57   Média 14.6s/pergunta — ETA 57.7 min
+17:47:57 
+[85/321] Hábitos nocivos – O(a) paciente range os dentes frequentemente?
+17:48:03   Nome e tipo (Objetiva) preenchidos.
+17:48:04   Observação: Sim | Obrigatória: Sim
+17:48:05   Alternativas: Sim, Não, Não sei
+17:48:12   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:48:12   Média 14.6s/pergunta — ETA 57.5 min
+17:48:12 
+[86/321] Hábitos nocivos – O(a) paciente apresenta episódios frequentes de vômito?
+17:48:19   Nome e tipo (Objetiva) preenchidos.
+17:48:20   Observação: Sim | Obrigatória: Sim
+17:48:20   Alternativas: Sim, Não
+17:48:27   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:48:27   Média 14.6s/pergunta — ETA 57.3 min
+17:48:27 
+[87/321] Hábitos nocivos – O(a) paciente apresenta comportamentos de autoagressão? Se sim, quais?
+17:48:34   Nome e tipo (Objetiva) preenchidos.
+17:48:35   Observação: Sim | Obrigatória: Sim
+17:48:36   Alternativas: Sim, Não, Não se aplica
+17:48:43   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:48:43   Média 14.6s/pergunta — ETA 57.1 min
+17:48:43 
+[88/321] Hábitos nocivos – O(a) paciente tem o hábito de roer as unhas?
+17:48:50   Nome e tipo (Objetiva) preenchidos.
+17:48:51   Observação: Sim | Obrigatória: Sim
+17:48:52   Alternativas: Sim, Não
+17:48:59   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:48:59   Média 14.6s/pergunta — ETA 56.9 min
+17:48:59 
+[89/321] Hábitos nocivos – O(a) paciente tem o hábito de morder objetos? Se sim, quais?
+17:49:06   Nome e tipo (Objetiva) preenchidos.
+17:49:06   Observação: Sim | Obrigatória: Sim
+17:49:08   Alternativas: Sim, Não, Não sei
+17:49:14   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:49:14   Média 14.7s/pergunta — ETA 56.7 min
+17:49:14 
+[90/321] Hábitos nocivos – O(a) paciente faz uso de:
+17:49:21   Nome e tipo (Objetiva) preenchidos.
+17:49:22   Observação: Sim | Obrigatória: Sim
+17:49:23   Alternativas: Chupeta, Mamadeira, Chupa o dedo
+17:49:29   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:49:29   Média 14.7s/pergunta — ETA 56.4 min
+17:49:29 
+[91/321] Algum problema de saúde para o qual faz acompanhamento médico?
+17:49:36   Nome e tipo (Objetiva) preenchidos.
+17:49:37   Observação: Sim | Obrigatória: Sim
+17:49:37   Alternativas: Sim, Não
+17:49:44   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:49:44   Média 14.7s/pergunta — ETA 56.2 min
+17:49:44 
+[92/321] Tem ou teve alguma doença infecciosa e/ou contagiosa? (Hepatite, AIDS, DSTs, tuberculose, HPV...)?
+17:49:51   Nome e tipo (Objetiva) preenchidos.
+17:49:52   Observação: Sim | Obrigatória: Sim
+17:49:52   Alternativas: Sim, Não
+17:49:58   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:49:59   Média 14.7s/pergunta — ETA 55.9 min
+17:49:59 
+[93/321] Com que frequência você consome bebidas alcoólicas?
+17:50:05   Nome e tipo (Objetiva) preenchidos.
+17:50:06   Observação: Não | Obrigatória: Sim
+17:50:07   Alternativas: Não consumo bebidas alcoólicas, Esporadicamente, Algumas vezes por semana, Todos os dias
+17:50:14   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:50:14   Média 14.7s/pergunta — ETA 55.7 min
+17:50:14 
+[94/321] Você usa ou já usou algum tipo de droga ou substância ilícita?
+17:50:21   Nome e tipo (Objetiva) preenchidos.
+17:50:22   Observação: Sim | Obrigatória: Sim
+17:50:23   Alternativas: Não, nunca usei, Sim, uso atualmente, Já usei, mas não uso mais
+17:50:30   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:50:30   Média 14.7s/pergunta — ETA 55.5 min
+17:50:30 
+[95/321] Você costuma apresentar aftas, herpes ou feridas na boca?
+17:50:37   Nome e tipo (Objetiva) preenchidos.
+17:50:38   Observação: Sim | Obrigatória: Sim
+17:50:38   Alternativas: Sim, Não, Às vezes
+17:50:45   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:50:45   Média 14.7s/pergunta — ETA 55.3 min
+17:50:45 
+[96/321] Há alguma informação importante que você gostaria de acrescentar?
+17:50:51   Nome e tipo (Descritiva curta) preenchidos.
+17:50:52   Observação: Não | Obrigatória: Sim
+17:50:59   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:50:59   Média 14.7s/pergunta — ETA 55.0 min
+17:50:59 
+[97/321] Qual a queixa principal ou motivo da consulta?
+17:51:06   Nome e tipo (Descritiva curta) preenchidos.
+17:51:06   Observação: Não | Obrigatória: Sim
+17:51:13   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:51:13   Média 14.7s/pergunta — ETA 54.8 min
+17:51:13 
+[98/321] Possui histórico familiar de anomalias? Se sim, qual anomalia e qual o grau de parentesco?
+17:51:20   Nome e tipo (Objetiva) preenchidos.
+17:51:20   Observação: Sim | Obrigatória: Sim
+17:51:21   Alternativas: Sim, Não, Não sei
+17:51:27   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:51:27   Média 14.7s/pergunta — ETA 54.5 min
+17:51:27 
+[99/321] Possui histórico familiar de doenças sistêmicas? Se sim, qual doença e qual o grau de parentesco?
+17:51:34   Nome e tipo (Objetiva) preenchidos.
+17:51:35   Observação: Sim | Obrigatória: Sim
+17:51:35   Alternativas: Sim, Não, Não sei
+17:51:42   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:51:42   Média 14.7s/pergunta — ETA 54.3 min
+17:51:42 
+[100/321] A gestação foi planejada?
+17:51:49   Nome e tipo (Objetiva) preenchidos.
+17:51:49   Observação: Não | Obrigatória: Sim
+17:51:50   Alternativas: Sim, Não
+17:51:57   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:51:57   Média 14.7s/pergunta — ETA 54.0 min
+17:51:57 
+[101/321] A gestação foi aceita?
+17:52:04   Nome e tipo (Múltipla escolha) preenchidos.
+17:52:04   Observação: Não | Obrigatória: Sim
+17:52:05   Alternativas: Sim, Não
+17:52:12   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:52:12   Média 14.7s/pergunta — ETA 53.8 min
+17:52:12 
+[102/321] Foi realizado pré-natal? Se sim, a partir de que mês foi realizado o pré-natal?
+17:52:19   Nome e tipo (Objetiva) preenchidos.
+17:52:20   Observação: Sim | Obrigatória: Sim
+17:52:20   Alternativas: Sim, Não
+17:52:27   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:52:27   Média 14.7s/pergunta — ETA 53.6 min
+17:52:27 
+[103/321] Durante a gestação, teve alguma doença infecciosa? Se sim, qual doença e em que mês ocorreu?
+17:52:34   Nome e tipo (Objetiva) preenchidos.
+17:52:35   Observação: Sim | Obrigatória: Sim
+17:52:35   Alternativas: Sim, Não
+17:52:42   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:52:42   Média 14.7s/pergunta — ETA 53.3 min
+17:52:42 
+[104/321] Durante a gestação, teve aumento ou queda de pressão?
+17:52:49   Nome e tipo (Objetiva) preenchidos.
+17:52:49   Observação: Sim | Obrigatória: Sim
+17:52:50   Alternativas: Sim, Não, Não sei
+17:52:57   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:52:57   Média 14.7s/pergunta — ETA 53.1 min
+17:52:57 
+[105/321] Durante a gestação, ingeriu algum medicamento? Se sim, qual medicamento e em que mês foi utilizado?
+17:53:04   Nome e tipo (Objetiva) preenchidos.
+17:53:04   Observação: Sim | Obrigatória: Sim
+17:53:06   Alternativas: Sim, Não
+17:53:12   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:53:12   Média 14.7s/pergunta — ETA 52.9 min
+17:53:12 
+[106/321] Durante a gestação, teve sangramento anormal? Se sim, em que mês ocorreu?
+17:53:19   Nome e tipo (Objetiva) preenchidos.
+17:53:19   Observação: Não | Obrigatória: Sim
+17:53:21   Alternativas: Sim, Não
+17:53:27   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:53:27   Média 14.7s/pergunta — ETA 52.6 min
+17:53:27 
+[107/321] Durante a gestação, teve ameaça de aborto? Se sim, em que mês ocorreu?
+17:53:34   Nome e tipo (Objetiva) preenchidos.
+17:53:35   Observação: Sim | Obrigatória: Sim
+17:53:35   Alternativas: Sim, Não
+17:53:41   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:53:42   Média 14.7s/pergunta — ETA 52.4 min
+17:53:42 
+[108/321] Qual foi o tipo de parto?
+17:53:48   Nome e tipo (Objetiva) preenchidos.
+17:53:49   Observação: Sim | Obrigatória: Sim
+17:53:50   Alternativas: Parto cesárea, Parto normal - com anestesia, Parto natural - sem anestesia, Não sabe informar
+17:53:57   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:53:57   Média 14.7s/pergunta — ETA 52.2 min
+17:53:57 
+[109/321] O bebê chorou logo ao nascer?
+17:54:04   Nome e tipo (Objetiva) preenchidos.
+17:54:04   Observação: Não | Obrigatória: Sim
+17:54:04   Alternativas: Sim, Não
+17:54:11   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:54:11   Média 14.7s/pergunta — ETA 51.9 min
+17:54:11 
+[110/321] O bebê teve falta de oxigênio ao nascer?
+17:54:18   Nome e tipo (Objetiva) preenchidos.
+17:54:18   Observação: Não | Obrigatória: Sim
+17:54:19   Alternativas: Sim, Não
+17:54:25   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:54:25   Média 14.7s/pergunta — ETA 51.6 min
+17:54:25 
+[111/321] Qual era o peso e a estatura ao nascer?
+17:54:32   Nome e tipo (Descritiva curta) preenchidos.
+17:54:32   Observação: Não | Obrigatória: Sim
+17:54:39   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:54:39   Média 14.7s/pergunta — ETA 51.4 min
+17:54:39 
+[112/321] Qual era o perímetro cefálico ao nascer?
+17:54:46   Nome e tipo (Descritiva curta) preenchidos.
+17:54:46   Observação: Não | Obrigatória: Sim
+17:54:53   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:54:53   Média 14.7s/pergunta — ETA 51.1 min
+17:54:53 
+[113/321] Qual foi o parecer do pediatra ao nascer?
+17:55:00   Nome e tipo (Descritiva curta) preenchidos.
+17:55:00   Observação: Não | Obrigatória: Sim
+17:55:07   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:55:07   Média 14.7s/pergunta — ETA 50.8 min
+17:55:07 
+[114/321] Foi realizado o teste do Pezinho?
+17:55:14   Nome e tipo (Objetiva) preenchidos.
+17:55:14   Observação: Não | Obrigatória: Sim
+17:55:15   Alternativas: Sim, Não, Não sei
+17:55:21   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:55:21   Média 14.7s/pergunta — ETA 50.6 min
+17:55:21 
+[115/321] Foi realizado o teste da Orelhinha?
+17:55:28   Nome e tipo (Objetiva) preenchidos.
+17:55:29   Observação: Não | Obrigatória: Sim
+17:55:30   Alternativas: Sim, Não, Não sei
+17:55:36   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:55:36   Média 14.7s/pergunta — ETA 50.3 min
+17:55:36 
+[116/321] Foi realizado teste audiométrico?
+17:55:43   Nome e tipo (Objetiva) preenchidos.
+17:55:43   Observação: Não | Obrigatória: Sim
+17:55:45   Alternativas: Sim, Não, Não sei
+17:55:52   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:55:52   Média 14.7s/pergunta — ETA 50.1 min
+17:55:52 
+[117/321] Foi realizado teste visual?
+17:55:59   Nome e tipo (Objetiva) preenchidos.
+17:55:59   Observação: Não | Obrigatória: Sim
+17:56:00   Alternativas: Sim, Não, Não sei
+17:56:07   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:56:07   Média 14.7s/pergunta — ETA 49.9 min
+17:56:07 
+[118/321] Quando sustentou a cabeça?
+17:56:14   Nome e tipo (Descritiva curta) preenchidos.
+17:56:14   Observação: Não | Obrigatória: Sim
+17:56:21   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:56:21   Média 14.7s/pergunta — ETA 49.6 min
+17:56:21 
+[119/321] Quando se sentou sem apoio?
+17:56:28   Nome e tipo (Descritiva curta) preenchidos.
+17:56:28   Observação: Não | Obrigatória: Sim
+17:56:35   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:56:35   Média 14.7s/pergunta — ETA 49.4 min
+17:56:35 
+[120/321] Quando engatinhou?
+17:56:41   Nome e tipo (Descritiva curta) preenchidos.
+17:56:42   Observação: Não | Obrigatória: Sim
+17:56:48   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:56:49   Média 14.7s/pergunta — ETA 49.1 min
+17:56:49 
+[121/321] Quando ficou em pé sozinho?
+17:56:55   Nome e tipo (Descritiva curta) preenchidos.
+17:56:56   Observação: Não | Obrigatória: Sim
+17:57:02   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:57:03   Média 14.6s/pergunta — ETA 48.8 min
+17:57:03 
+[122/321] Quando andou?
+17:57:09   Nome e tipo (Descritiva curta) preenchidos.
+17:57:10   Observação: Não | Obrigatória: Sim
+17:57:16   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:57:16   Média 14.6s/pergunta — ETA 48.6 min
+17:57:16 
+[123/321] Quando falou?
+17:57:23   Nome e tipo (Descritiva curta) preenchidos.
+17:57:24   Observação: Não | Obrigatória: Sim
+17:57:30   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:57:30   Média 14.6s/pergunta — ETA 48.3 min
+17:57:30 
+[124/321] Quando apareceu o primeiro dente?
+17:57:37   Nome e tipo (Descritiva curta) preenchidos.
+17:57:37   Observação: Não | Obrigatória: Sim
+17:57:44   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:57:44   Média 14.6s/pergunta — ETA 48.0 min
+17:57:44 
+[125/321] A locomoção é normal?
+17:57:51   Nome e tipo (Objetiva) preenchidos.
+17:57:52   Observação: Não | Obrigatória: Sim
+17:57:52   Alternativas: Sim, Não
+17:57:58   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:57:59   Média 14.6s/pergunta — ETA 47.8 min
+17:57:59 
+[126/321] Os membros superiores e inferiores são normais?
+17:58:05   Nome e tipo (Objetiva) preenchidos.
+17:58:06   Observação: Não | Obrigatória: Sim
+17:58:07   Alternativas: Sim, Não
+17:58:13   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:58:13   Média 14.6s/pergunta — ETA 47.5 min
+17:58:13 
+[127/321] Faz uso de aparelhos, como próteses ou muletas?
+17:58:20   Nome e tipo (Objetiva) preenchidos.
+17:58:20   Observação: Não | Obrigatória: Sim
+17:58:22   Alternativas: Sim, Não
+17:58:28   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:58:28   Média 14.6s/pergunta — ETA 47.3 min
+17:58:28 
+[128/321] Outras observações sobre o desenvolvimento infantil?
+17:58:35   Nome e tipo (Descritiva curta) preenchidos.
+17:58:35   Observação: Não | Obrigatória: Sim
+17:58:42   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:58:42   Média 14.6s/pergunta — ETA 47.0 min
+17:58:42 
+[129/321] É acompanhado(a) atualmente por algum médico ou especialista?
+17:58:49   Nome e tipo (Descritiva curta) preenchidos.
+17:58:50   Observação: Não | Obrigatória: Sim
+17:58:56   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:58:56   Média 14.6s/pergunta — ETA 46.8 min
+17:58:56 
+[130/321] Já foi submetido(a) à anestesia geral?
+17:59:03   Nome e tipo (Objetiva) preenchidos.
+17:59:03   Observação: Não | Obrigatória: Sim
+17:59:03   Alternativas: Sim, Não
+17:59:10   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:59:11   Média 14.6s/pergunta — ETA 46.5 min
+17:59:11 
+[131/321] Possui alguma alergia? Se sim, a que é alérgico(a)?
+17:59:17   Nome e tipo (Objetiva) preenchidos.
+17:59:18   Observação: Sim | Obrigatória: Sim
+17:59:19   Alternativas: Sim, Não, Não sei
+17:59:26   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:59:26   Média 14.6s/pergunta — ETA 46.3 min
+17:59:26 
+[132/321] Tem ou teve hemorragia?
+17:59:33   Nome e tipo (Objetiva) preenchidos.
+17:59:34   Observação: Não | Obrigatória: Sim
+17:59:35   Alternativas: Sim, Não, Não sei
+17:59:42   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:59:42   Média 14.6s/pergunta — ETA 46.1 min
+17:59:42 
+[133/321] Tem ou teve convulsão?
+17:59:48   Nome e tipo (Objetiva) preenchidos.
+17:59:49   Observação: Não | Obrigatória: Sim
+17:59:49   Alternativas: Sim, Não
+17:59:56   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+17:59:56   Média 14.6s/pergunta — ETA 45.8 min
+17:59:56 
+[134/321] Tem ou teve desmaio?
+18:00:03   Nome e tipo (Objetiva) preenchidos.
+18:00:03   Observação: Não | Obrigatória: Sim
+18:00:03   Alternativas: Sim, Não
+18:00:10   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+18:00:10   Média 14.6s/pergunta — ETA 45.6 min
+18:00:10 
+[135/321] Tem ou teve algum problema cardíaco?
+18:00:17   Nome e tipo (Objetiva) preenchidos.
+18:00:17   Observação: Não | Obrigatória: Sim
+18:00:18   Alternativas: Sim, Não
+18:00:25   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+18:00:25   Média 14.6s/pergunta — ETA 45.3 min
+18:00:25 
+[136/321] Tem ou teve diabetes?
+18:00:31   Nome e tipo (Objetiva) preenchidos.
+18:00:32   Observação: Não | Obrigatória: Sim
+18:00:33   Alternativas: Sim, Não
+18:00:40   Salvo. (https://app.clinicanasnuvens.com.br/anamnese)
+18:00:40   Média 14.6s/pergunta — ETA 45.1 min
+18:00:40 
+[137/321] Tem ou teve febre reumática?
+18:00:47   Nome e tipo (Objetiva) preenchidos.
+18:00:48   Observação: Não | Obrigatória: Sim
+18:00:49   Alternativas: Sim, Não

@@ -19,15 +19,15 @@ from selenium.webdriver.common.action_chains import ActionChains
 from selenium.webdriver.common.keys import Keys
 
 
-ARQUIVO = "03.PerfilTratamento/LISTA_PERFIL_TRATAMENTO_CAMPINAS.csv"
-CLINICA = "CAMPINAS - GRUPO MANDIC"
+ARQUIVO = "03.PerfilTratamento/LISTA_PERFIL_TRATAME_RJ.csv"
+CLINICA = "RIO DE JANEIRO - GRUPO MANDIC"
 
 # Quantos navegadores trabalham ao mesmo tempo (cada Chrome usa ~0,5–1 GB de RAM)
-NUM_NAVEGADORES =  1
+NUM_NAVEGADORES =  5
 # Segundos entre o login de um navegador e o do próximo
 INTERVALO_ENTRE_LOGINS = 30
 # True = roda sem abrir a janela do Chrome
-HEADLESS = False
+HEADLESS = True
 
 # True = painel atualizado no terminal; o log detalhado vai para PASTA_LOGS.
 # False = log corrido no terminal, como antes.
@@ -66,7 +66,8 @@ def print(*args, sep=" ", end="\n", **kwargs):
             hora = f"{datetime.now():%H:%M:%S}"
             for linha in mensagem.split("\n"):
                 if linha:
-                    log_arquivo.write(f"{hora} {re.sub(r'\033\[[0-9;?]*[A-Za-z]', '', linha)}\n")
+                    limpa = re.sub(r"\033\[[0-9;?]*[A-Za-z]", "", linha)  # tira cores do terminal
+                    log_arquivo.write(f"{hora} {limpa}\n")
             log_arquivo.flush()
         if not painel_ativo:
             builtins.print(mensagem, end=end, **kwargs)

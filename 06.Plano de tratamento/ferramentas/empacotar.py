@@ -45,6 +45,7 @@ BIBLIOTECAS = ["openpyxl==3.1.5", "selenium==4.51.0"]  # versões testadas
 SO_WINDOWS = ["cffi>=1.14"]  # exigido pelo trio (usado pelo selenium) quando os.name == "nt"
 
 ARQUIVOS_APP = ["app_planos.py", "Plano de tratamento.py", "TransformadorDePlanos.py", "cofre.py", "agendamentos.py", "odontosig.py", "cnn_agenda.py",
+                "ferramentas.py", "rodar_ferramenta.py",
                 "web/index.html"]
 BANCO = "Banco de Planos de Tratamento.xlsx"
 

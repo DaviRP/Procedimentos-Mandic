@@ -134,6 +134,7 @@ plano_tratamento = carregar_modulo("Plano de tratamento.py", "plano_tratamento")
 cofre = carregar_modulo("cofre.py", "cofre")
 agendamentos = carregar_modulo("agendamentos.py", "agendamentos")  # tela Agendamentos (coleta do OdontoSig)
 agendamentos.configurar(PASTA_DADOS)
+ferramentas = carregar_modulo("ferramentas.py", "ferramentas")  # tela Grupos e procedimentos (scripts da pasta 01)
 
 
 # ── Configuração (lembra o último catálogo de cada clínica) ────────────────────
@@ -1363,6 +1364,8 @@ def fechar_app():
         raise ValueError("Há uma coleta de agendamentos em andamento. Pare a coleta antes de fechar o app.")
     if agendamentos.integracao["rodando"]:
         raise ValueError("Há uma integração de agendamentos em andamento. Pare antes de fechar o app.")
+    if ferramentas.execucao["rodando"]:
+        raise ValueError("Há um robô de grupos e procedimentos rodando. Pare antes de fechar o app.")
     fechando.set()
     relatorio = []
     item = lambda ok, texto_item: relatorio.append({"ok": ok, "texto": texto_item})
@@ -1527,6 +1530,14 @@ class Handler(BaseHTTPRequestHandler):
                                                           params.get("de", ""), params.get("ate", ""),
                                                           situacao_filtro=params.get("situacao", "")))
 
+            elif url.path == "/api/ferramentas/estado":
+                planilhas = listar_catalogos()
+                # Só lê planilhas da lista do app (não um caminho qualquer vindo da tela)
+                planilha = params.get("planilha", "")
+                planilha = planilha if planilha in {c["caminho"] for c in planilhas} else ""
+                self.responder({**ferramentas.estado(int(params.get("log_desde", 0)), planilha),
+                                "clinicas": CLINICAS, "planilhas": planilhas, "catalogo_ativo": catalogo_ativo()})
+
             elif url.path == "/api/catalogo/dados":
                 self.responder(dados_catalogo(params.get("aba", "procedimentos")))
 
@@ -1628,6 +1639,20 @@ class Handler(BaseHTTPRequestHandler):
             elif url.path == "/api/agendamentos/editar":
                 self.responder(agendamentos.editar_agendamento(json.loads(corpo or b"{}")))
 
+            elif url.path == "/api/ferramentas/iniciar":
+                self.responder(ferramentas.iniciar(json.loads(corpo or b"{}"), CLINICAS,
+                                                   {c["caminho"] for c in listar_catalogos()}))
+
+            elif url.path == "/api/ferramentas/abrir-planilha":
+                caminho = json.loads(corpo or b"{}").get("caminho", "")
+                if caminho not in {c["caminho"] for c in listar_catalogos()}:
+                    return self.responder({"erro": "Escolha a planilha."}, 400)
+                abrir_no_sistema(caminho)
+                self.responder({"ok": True})
+
+            elif url.path == "/api/ferramentas/parar":
+                self.responder(ferramentas.parar(bool(json.loads(corpo or b"{}").get("forcar"))))
+
             elif url.path == "/api/agendamentos/parar":
                 agendamentos.parar()
                 self.responder({"ok": True})
@@ -1714,6 +1739,7 @@ def main():
     except KeyboardInterrupt:
         plano_tratamento.PARAR.set()
         agendamentos.parar()
+        ferramentas.parar()
         print("\nFechando o app.")
         return
     servidor.server_close()

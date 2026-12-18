@@ -40,16 +40,16 @@ from pathlib import Path
 # CONFIGURAÇÃO — ajustar antes de rodar
 # =============================================================================
 
-ARQUIVO_ENTRADA = "Creditos_Campinas_DVV_V1.xlsx"  # .xlsx do modelo ou .csv
-ARQUIVO_SAIDA = "Creditos_Insert_Campinas.sql"
+ARQUIVO_ENTRADA = "Creditos - DVV Rio de Janeiro.xlsx"  # .xlsx do modelo ou .csv
+ARQUIVO_SAIDA = "Creditos_Insert_Rio.sql"
 
 # Usados para .csv, ou quando a aba Configuração do .xlsx estiver vazia
-TENANT_ID = 0
-CODCONTA = 0
+TENANT_ID = 14574
+CODCONTA = 25747
 TIPODOCUMENTO = "CARTEIRA"
 NUMERODOCUMENTO = "31232"
 CODCATEGORIA = 616956
-CODTIPOPAGAMENTO = 110649
+CODTIPOPAGAMENTO = 229871
 
 # =============================================================================
 

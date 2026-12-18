@@ -16,7 +16,7 @@ from selenium.webdriver.common.action_chains import ActionChains
 PASTA = Path(__file__).resolve().parent
 PASTA_ERROS = PASTA / "erros"
 ARQUIVO = PASTA / "perfis de tratamento.csv"
-CLINICA = "CURITIBA - GRUPO MANDIC"
+CLINICA = "RIO DE JANEIRO - GRUPO MANDIC"
 
 URL_BASE = "https://app.clinicanasnuvens.com.br"
 URL_LISTA = f"{URL_BASE}/perfil-tratamento/lista"
@@ -26,7 +26,7 @@ URL_NOVO = f"{URL_BASE}/perfil-tratamento/novo"
 LIMITE_PERFIS = None
 
 # True = roda sem abrir a janela do Chrome
-HEADLESS = False
+HEADLESS = True
 
 SELETOR_OPCAO = "input[name^='opcoes['][name$='].nome']"
 

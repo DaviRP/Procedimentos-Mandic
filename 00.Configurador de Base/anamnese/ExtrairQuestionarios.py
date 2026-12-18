@@ -43,7 +43,8 @@ def salvar_evidencia(driver, nome):
     try:
         pasta = os.path.join(PASTA, "erros")
         os.makedirs(pasta, exist_ok=True)
-        base = os.path.join(pasta, f"{datetime.now():%Y%m%d_%H%M%S}_questionarios_{re.sub(r'\W+', '_', nome)[:40]}")
+        nome_arquivo = re.sub(r"\W+", "_", nome)[:40]
+        base = os.path.join(pasta, f"{datetime.now():%Y%m%d_%H%M%S}_questionarios_{nome_arquivo}")
         driver.save_screenshot(base + ".png")
         with open(base + ".html", "w", encoding="utf-8") as f:
             f.write(driver.page_source)

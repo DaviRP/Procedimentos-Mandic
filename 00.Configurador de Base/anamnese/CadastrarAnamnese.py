@@ -11,13 +11,13 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.action_chains import ActionChains
-from selenium.common.exceptions import TimeoutException
+from selenium.common.exceptions import StaleElementReferenceException, TimeoutException
 
 
 # ── Configuração ──────────────────────────────────────────────────────────────
 PASTA = os.path.dirname(os.path.abspath(__file__))
 ARQUIVO = os.path.join(PASTA, "Questionarios_Perguntas.csv")
-CLINICA = "BELO HORIZONTE - GRUPO MANDIC"   # clínica ONDE os questionários serão cadastrados
+CLINICA = "SÃO PAULO - GRUPO MANDIC"   # clínica ONDE os questionários serão cadastrados
 HEADLESS = True             # True = sem janela; pode trocar na hora com --headless / --visivel
 LIMITE_QUESTIONARIOS = 100    # teste com 1; depois None = todos
 CHECAR_EXISTENTE = True     # pula questionários cujo nome já existe na lista de modelos
@@ -29,7 +29,7 @@ URL_BASE = "https://app.clinicanasnuvens.com.br"
 URL_ANAMNESE = URL_BASE + "/anamnese"
 
 COL_STATUS = "Cadastro"
-STATUS_FINAIS = ("cadastrado", "já existia", "erro", "pergunta não encontrada")
+STATUS_FINAIS = ("cadastrado", "já existia", "erro", "pergunta não encontrada", "repetida")
 
 _arquivo_log = None
 
@@ -299,6 +299,22 @@ def adicionar_pergunta(driver, wait, pergunta):
     return True
 
 
+def adicionar_pergunta_com_retentativa(driver, wait, pergunta, tentativas=3):
+    """Depois de 'Adicionar pergunta' a janela recarrega a lista e o campo de pesquisa;
+    se pegarmos um elemento antigo nesse meio-tempo dá 'stale element'. Aí espera e tenta de novo.
+    """
+    for tentativa in range(1, tentativas + 1):
+        try:
+            return adicionar_pergunta(driver, wait, pergunta)
+        except StaleElementReferenceException:
+            if normalizar(pergunta) in perguntas_no_modelo(driver):
+                return True  # entrou antes do erro
+            if tentativa == tentativas:
+                raise
+            log(f"      (janela recarregou no meio — tentativa {tentativa + 1}/{tentativas})")
+            time.sleep(1.5)
+
+
 def fechar_janela_perguntas(driver):
     """Se a janela de seleção de perguntas ainda estiver aberta, fecha antes de salvar."""
     for botao in driver.find_elements(By.CSS_SELECTOR, ".modal.show [data-bs-dismiss='modal']"):
@@ -332,22 +348,30 @@ def cadastrar_questionario(driver, wait, q):
 
     status = {}
     total = len(q["perguntas"])
+    ja_no_modelo = set()
     for i, p in enumerate(q["perguntas"], start=1):
-        if adicionar_pergunta(driver, wait, p["nome"]):
+        alvo = normalizar(p["nome"])
+        if alvo in ja_no_modelo:
+            # A mesma pergunta aparece duas vezes na planilha; o sistema não aceita repetida.
+            log(f"    ({i}/{total}) REPETIDA na planilha, pulando: {p['nome']}")
+            status[p["linha"]] = "repetida"
+        elif adicionar_pergunta_com_retentativa(driver, wait, p["nome"]):
             log(f"    ({i}/{total}) + {p['nome']}")
             status[p["linha"]] = "cadastrado"
+            ja_no_modelo.add(alvo)
         else:
             log(f"    ({i}/{total}) NÃO ENCONTRADA: {p['nome']}")
             status[p["linha"]] = "pergunta não encontrada"
 
-    faltando = [n for n, s in status.items() if s != "cadastrado"]
+    faltando = [n for n, s in status.items() if s == "pergunta não encontrada"]
     if faltando and not PULAR_PERGUNTA_NAO_ENCONTRADA:
         raise Exception(f"{len(faltando)} pergunta(s) não encontrada(s) — questionário não foi salvo")
 
     fechar_janela_perguntas(driver)
     adicionadas = len(perguntas_no_modelo(driver))
-    if adicionadas != total - len(faltando):
-        raise Exception(f"o modelo tem {adicionadas} pergunta(s), esperado {total - len(faltando)}")
+    esperado = sum(1 for s in status.values() if s == "cadastrado")
+    if adicionadas != esperado:
+        raise Exception(f"o modelo tem {adicionadas} pergunta(s), esperado {esperado}")
 
     salvar(driver)
     log(f"  Salvo com {adicionadas} pergunta(s). ({driver.current_url})")

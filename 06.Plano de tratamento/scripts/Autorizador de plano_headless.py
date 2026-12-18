@@ -74,7 +74,8 @@ def print(*args, sep=" ", end="\n", **kwargs):
             hora = f"{datetime.now():%H:%M:%S}"
             for linha in mensagem.split("\n"):
                 if linha:
-                    log_arquivo.write(f"{hora} {re.sub(r'\033\[[0-9;?]*[A-Za-z]', '', linha)}\n")
+                    limpa = re.sub(r"\033\[[0-9;?]*[A-Za-z]", "", linha)  # tira cores do terminal
+                    log_arquivo.write(f"{hora} {limpa}\n")
             log_arquivo.flush()
     if not painel_ativo:
         builtins.print(mensagem, end=end, **kwargs)

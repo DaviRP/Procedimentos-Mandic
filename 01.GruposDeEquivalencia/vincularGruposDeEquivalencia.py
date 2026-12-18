@@ -19,9 +19,12 @@ from selenium.webdriver.common.keys import Keys
 
 
 # Planilha única com uma aba por script (ver Template Procedimentos, Grupos e Produtos.xlsx)
-ARQUIVO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Template Procedimentos, Grupos e Produtos(CAMPINAS).xlsx")
+ARQUIVO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Template Procedimentos, Grupos e Produtos(Rio de Janeiro).xlsx")
 ABA = "Procedimentos e Grupos"
-CLINICA = "CAMPINAS - GRUPO MANDIC"
+CLINICA = "RIO DE JANEIRO - GRUPO MANDIC"
+# Login do Clínica nas Nuvens (o app de Planos troca pelo login escolhido na tela)
+USUARIO = "mmerlo++++dpegoraro@bionexo.com"
+SENHA = "CNN@foguete"
 SEM_GRUPO = "sem grupo de equivalência"
 PRODUTO_PADRAO_FALLBACK = "SELECIONE O ITEM AO LADO"  # usado quando não há "Produto principal"
 URL_LISTA = "https://app.clinicanasnuvens.com.br/procedimentos"
@@ -40,6 +43,9 @@ PAINEL = True
 SALVAR_PRINTS_ERRO = False
 # True = grava o log detalhado da execução em PASTA_LOGS
 GERAR_LOG = False
+# True = roda sem abrir a janela do Chrome
+# False = abre o Chrome fora da tela (não atrapalha o uso do computador)
+HEADLESS = True
 
 # ── Estado mostrado no painel ─────────────────────────────────────────────────
 trava = threading.Lock()           # painel e contadores
@@ -66,7 +72,8 @@ def print(*args, sep=" ", end="\n", **kwargs):
             hora = f"{datetime.now():%H:%M:%S}"
             for linha in mensagem.split("\n"):
                 if linha:
-                    log_arquivo.write(f"{hora} {re.sub(r'\033\[[0-9;?]*[A-Za-z]', '', linha)}\n")
+                    limpa = re.sub(r"\033\[[0-9;?]*[A-Za-z]", "", linha)  # tira cores do terminal
+                    log_arquivo.write(f"{hora} {limpa}\n")
             log_arquivo.flush()
         if not painel_ativo:
             builtins.print(mensagem, end=end, **kwargs)
@@ -303,10 +310,16 @@ def carregar_procedimentos():
     col_produto_principal = _idx_coluna(cabecalho, "Produto principal")
 
     col_status = _idx_coluna(cabecalho, "Status", obrigatoria=False)
-    if col_status is None:
-        col_status = len(cabecalho) + 1
-        ws.cell(row=1, column=col_status, value="Status")
+    col_detalhe = _idx_coluna(cabecalho, "Detalhe", obrigatoria=False)
+    if col_status is None or col_detalhe is None:
+        if col_status is None:
+            col_status = max(len(cabecalho), col_detalhe or 0) + 1
+            ws.cell(row=1, column=col_status, value="Status")
+        if col_detalhe is None:
+            col_detalhe = max(len(cabecalho), col_status) + 1
+            ws.cell(row=1, column=col_detalhe, value="Detalhe")
         _salvar_planilha(wb)
+    colunas = (col_status, col_detalhe)
 
     # Pré-passagem: coleta procedimentos que já têm qualquer linha marcada
     procs_cadastrados = set()
@@ -352,14 +365,17 @@ def carregar_procedimentos():
                 "produto_principal": _texto(produto_principal),
             })
 
-    return col_status, procedimentos
+    return colunas, procedimentos
 
 
-def marcar_status(linhas, col_status, valor):
+def marcar_status(linhas, colunas, valor, detalhe=""):
+    """Grava o Status e o Detalhe (motivo do erro / observações) nas linhas do procedimento."""
+    col_status, col_detalhe = colunas
     wb = openpyxl.load_workbook(ARQUIVO)
     ws = wb[ABA]
     for linha in linhas:
         ws.cell(row=linha, column=col_status, value=valor)
+        ws.cell(row=linha, column=col_detalhe, value=detalhe or None)
     _salvar_planilha(wb)
 
 
@@ -369,7 +385,10 @@ def abrir_sessao():
     """Abre o Chrome, faz login e seleciona a clínica. Devolve o driver."""
     opcoes = webdriver.ChromeOptions()
     opcoes.add_argument("--window-size=1920,1080")
-    opcoes.add_argument("--window-position=-32000,-32000")
+    if HEADLESS:
+        opcoes.add_argument("--headless=new")
+    else:
+        opcoes.add_argument("--window-position=-32000,-32000")
     driver = webdriver.Chrome(options=opcoes)
     wait = WebDriverWait(driver, 15)
 
@@ -380,12 +399,12 @@ def abrir_sessao():
         campo_email = wait.until(EC.presence_of_element_located(
             (By.XPATH, "/html/body/div[1]/div/div[2]/div[1]/div/div[3]/form/div[1]/input")
         ))
-        campo_email.send_keys("mmerlo++++dpegoraro@bionexo.com")
+        campo_email.send_keys(USUARIO)
         driver.find_element(By.XPATH, "/html/body/div[1]/div/div[2]/div[1]/div/div[3]/form/div[2]/button").click()
 
         campo_senha = wait.until(EC.element_to_be_clickable((By.ID, "password")))
         campo_senha.click()
-        campo_senha.send_keys("CNN@foguete")
+        campo_senha.send_keys(SENHA)
         driver.find_element(By.XPATH, "/html/body/div[1]/div/div[2]/div[1]/div/div[4]/form/div[4]/button").click()
         time.sleep(5)
 
@@ -433,6 +452,100 @@ def normalizar(texto):
     return " ".join(texto.lower().split())
 
 
+class FalhaVerificacao(Exception):
+    """O sistema não confirmou o vínculo (item não entrou na ficha / não ficou salvo)."""
+
+
+# Linhas da tabela "Produtos para atendimento" (aba Ficha técnica). Cada linha tem
+# um <input type=hidden class="nomeGrupoEquivalencia"> com o nome do grupo.
+SELETOR_LINHAS_FICHA = "#table-produtos-atendimento tbody.tbody-produtos tr[id^='tr-produto-']"
+
+
+def mensagens_da_tela(driver):
+    """Textos de erro/aviso visíveis (toastr, SweetAlert, validação do formulário)."""
+    try:
+        textos = driver.execute_script("""
+            const sel = '#mensagens_erro, .toast-message, .toast-error, .alert-danger, .invalid-feedback,'
+                      + ' .swal2-title, .swal2-html-container, .modal.show .modal-title';
+            return [...document.querySelectorAll(sel)]
+                .filter(e => e.offsetParent !== null)
+                .map(e => e.innerText.trim())
+                .filter(t => t);
+        """) or []
+    except Exception:
+        return ""
+    unicos = []
+    for t in textos:
+        t = " ".join(t.split())
+        if t not in unicos:
+            unicos.append(t)
+    return " | ".join(unicos)[:300]
+
+
+def esperar_ficha_carregada(driver, timeout=15):
+    """Espera a tabela da ficha técnica renderizar todas as linhas que o servidor mandou
+    (o atributo data-produtos traz a lista; as linhas são montadas por JS)."""
+    import json
+
+    def pronta(d):
+        tabelas = d.find_elements(By.ID, "table-produtos-atendimento")
+        if not tabelas:
+            return False
+        try:
+            esperado = len(json.loads(tabelas[0].get_attribute("data-produtos") or "[]"))
+        except Exception:
+            esperado = 0
+        return len(d.find_elements(By.CSS_SELECTOR, SELETOR_LINHAS_FICHA)) >= esperado
+
+    WebDriverWait(driver, timeout).until(pronta)
+
+
+def grupos_na_ficha(driver):
+    """Nomes (normalizados) dos grupos de equivalência que já estão na ficha técnica."""
+    nomes = []
+    for tr in driver.find_elements(By.CSS_SELECTOR, SELETOR_LINHAS_FICHA):
+        for campo in tr.find_elements(By.CSS_SELECTOR, "input.nomeGrupoEquivalencia"):
+            nome = normalizar(campo.get_attribute("value"))
+            if nome:
+                nomes.append(nome)
+    return nomes
+
+
+def abrir_ficha(driver, nome_proc):
+    """Busca o procedimento, abre a edição e vai para a aba Ficha técnica já carregada."""
+    wait = WebDriverWait(driver, 15)
+
+    # 1. Busca o procedimento
+    etapa("Buscando o procedimento")
+    driver.get(URL_LISTA)
+    campo_busca = wait.until(EC.element_to_be_clickable((By.ID, "nomeTipoProcedimento")))
+    campo_busca.clear()
+    campo_busca.send_keys(nome_proc)
+
+    # 2. Clica em Pesquisar
+    driver.find_element(By.XPATH, "//button[@type='submit' and contains(@class,'btn-light-primary')]").click()
+    time.sleep(2)
+
+    # 3. Clica no primeiro botão Editar da lista
+    etapa("Abrindo o procedimento")
+    try:
+        botao_editar = wait.until(EC.element_to_be_clickable(
+            (By.CSS_SELECTOR, "a.visualizar-procedimento")
+        ))
+    except TimeoutException:
+        raise NaoEncontrado("procedimento não encontrado na busca")
+    driver.execute_script("arguments[0].click();", botao_editar)
+    time.sleep(2)
+
+    # 4. Clica na aba Ficha técnica
+    aba_ficha = wait.until(EC.element_to_be_clickable(
+        (By.XPATH, "//a[@href='#movimentacao-estoque']")
+    ))
+    driver.execute_script("arguments[0].click();", aba_ficha)
+    time.sleep(1)
+    esperar_ficha_carregada(driver)
+
+
 def _label_grupo_equivalencia_visivel(d):
     for el in d.find_elements(
         By.XPATH,
@@ -444,7 +557,8 @@ def _label_grupo_equivalencia_visivel(d):
 
 
 def adicionar_grupo(driver, nome_proc, grupo):
-    """Adiciona UM grupo de equivalência na ficha técnica aberta (sem salvar o procedimento)."""
+    """Adiciona UM grupo de equivalência na ficha técnica aberta (sem salvar o procedimento).
+    Devolve o nome (normalizado) com que o grupo entrou na ficha."""
     wait = WebDriverWait(driver, 15)
 
     # 5. Clica em Adicionar item
@@ -491,28 +605,47 @@ def adicionar_grupo(driver, nome_proc, grupo):
     # Se o grupo não existe, a lista de sugestões não traz nenhuma opção com o
     # nome dele — sem essa checagem o item seria salvo sem grupo, em silêncio.
     # Só confere quando a lista (jQuery UI) existe na página; senão segue como antes.
+    # Vai até a sugestão com o nome EXATO do grupo (a 1ª da lista pode ser outro
+    # grupo que só contém o nome, ex.: "Resina" x "Resina A2").
+    descidas = 1
     if driver.find_elements(By.CSS_SELECTOR, "ul.ui-autocomplete"):
         alvo = normalizar(grupo["grupo"])
 
-        def sugestao_do_grupo(d):
-            return any(alvo in normalizar(li.text)
-                       for li in d.find_elements(By.CSS_SELECTOR, "ul.ui-autocomplete li.ui-menu-item")
-                       if li.is_displayed())
+        def sugestoes_visiveis(d):
+            itens = [normalizar(li.text)
+                     for li in d.find_elements(By.CSS_SELECTOR, "ul.ui-autocomplete li.ui-menu-item")
+                     if li.is_displayed()]
+            return itens if any(alvo in t for t in itens) else False
 
         try:
-            WebDriverWait(driver, 5).until(sugestao_do_grupo)
+            sugestoes = WebDriverWait(driver, 5).until(sugestoes_visiveis)
         except TimeoutException:
             raise NaoEncontrado(f"grupo '{grupo['grupo']}' não encontrado no autocomplete")
+        if alvo in sugestoes:
+            descidas = sugestoes.index(alvo) + 1
+        else:
+            descidas = next(i for i, t in enumerate(sugestoes) if alvo in t) + 1
 
-    campo_grupo.send_keys(Keys.ARROW_DOWN)
-    time.sleep(0.1)
+    for _ in range(descidas):
+        campo_grupo.send_keys(Keys.ARROW_DOWN)
+        time.sleep(0.1)
     campo_grupo.send_keys(Keys.RETURN)
     time.sleep(0.5)
+
+    # Confere se o grupo ficou selecionado de verdade (o input escondido guarda o código)
+    codigo_grupo = driver.find_element(By.ID, "autocomplete-grupo-equivalencia_input").get_attribute("value")
+    nome_escolhido = campo_grupo.get_attribute("value") or ""
+    if not codigo_grupo:
+        raise FalhaVerificacao(f"grupo '{grupo['grupo']}' não ficou selecionado no autocomplete")
+    if normalizar(nome_escolhido) != normalizar(grupo["grupo"]):
+        print(f"  Atenção: grupo selecionado '{nome_escolhido}' para '{grupo['grupo']}'")
 
     # 8. Produto padrão (campo #produto-equivalente).
     # Digita o "Produto principal" da planilha no campo e seleciona a
     # sugestão com seta pra baixo + enter. Sem produto principal, usa
-    # PRODUTO_PADRAO_FALLBACK ("SELECIONE O ITEM AO LADO").
+    # PRODUTO_PADRAO_FALLBACK ("SELECIONE O ITEM AO LADO"); se esse item não
+    # existir nas sugestões, abre a busca pela lupa ao lado do campo e pega o
+    # primeiro produto da lista (comportamento anterior).
     # As teclas vão direto pro input #produto-equivalente (não via
     # ActionChains solto) pra garantir que caem no campo certo.
     campo_produto_padrao = wait.until(EC.presence_of_element_located((By.ID, "produto-equivalente")))
@@ -521,13 +654,36 @@ def adicionar_grupo(driver, nome_proc, grupo):
     campo_produto_padrao.clear()
     campo_produto_padrao.send_keys(produto_alvo)
     time.sleep(1.5)
+
+    if not grupo["produto_principal"]:
+        alvo_padrao = normalizar(PRODUTO_PADRAO_FALLBACK)
+
+        def sugestao_padrao(d):
+            return any(alvo_padrao in normalizar(li.text)
+                       for li in d.find_elements(By.CSS_SELECTOR, "ul.ui-autocomplete li.ui-menu-item")
+                       if li.is_displayed())
+
+        try:
+            WebDriverWait(driver, 3).until(sugestao_padrao)
+        except TimeoutException:
+            print(f"  '{PRODUTO_PADRAO_FALLBACK}' não existe — usando o primeiro produto da lista")
+            produto_alvo = ""  # qualquer produto serve; não gera aviso
+            campo_produto_padrao.clear()
+            busca_produto_padrao = wait.until(EC.element_to_be_clickable(
+                (By.CSS_SELECTOR, "span[data-autocomplete-ref='produto-equivalente']")
+            ))
+            driver.execute_script("arguments[0].click();", busca_produto_padrao)
+            time.sleep(1.5)
+
     campo_produto_padrao.send_keys(Keys.ARROW_DOWN)
     time.sleep(0.2)
     campo_produto_padrao.send_keys(Keys.RETURN)
     time.sleep(0.5)
 
     escolhido = (campo_produto_padrao.get_attribute("value") or "").strip()
-    if produto_alvo.lower() not in escolhido.lower():
+    if not escolhido:
+        registrar_aviso(nome_proc, f"{grupo['grupo']}: nenhum produto padrão ficou selecionado")
+    elif produto_alvo.lower() not in escolhido.lower():
         registrar_aviso(nome_proc, f"{grupo['grupo']}: produto padrão '{escolhido}' "
                                    f"selecionado para '{produto_alvo}'")
 
@@ -542,48 +698,57 @@ def adicionar_grupo(driver, nome_proc, grupo):
         (By.CSS_SELECTOR, "button.adicionar-produto-lista")
     ))
     driver.execute_script("arguments[0].click();", botao_salvar_item)
-    time.sleep(1)
+
+    # Confere se o item entrou na tabela da ficha técnica com o nome do grupo certo
+    # e se o modal fechou. Se não, pega a mensagem que o sistema mostrou.
+    alvo_ficha = normalizar(nome_escolhido) or normalizar(grupo["grupo"])
+
+    def item_na_ficha(d):
+        modal = d.find_elements(By.ID, "modal-adicionar-produtos")
+        modal_aberto = bool(modal) and modal[0].is_displayed()
+        return not modal_aberto and alvo_ficha in grupos_na_ficha(d)
+
+    try:
+        WebDriverWait(driver, 8).until(item_na_ficha)
+    except TimeoutException:
+        msg = mensagens_da_tela(driver)
+        raise FalhaVerificacao(f"grupo '{grupo['grupo']}' não entrou na ficha técnica"
+                               + (f" — sistema: {msg}" if msg else ""))
+    time.sleep(0.5)
 
     padrao = escolhido or "—"
     print(f"  + {grupo['grupo']} → padrão: {padrao} | qtd {grupo['quantidade']}")
+    return alvo_ficha
 
 
 def vincular_procedimento(driver, nome_proc, grupos):
-    """Abre o procedimento, adiciona todos os grupos na ficha técnica e salva."""
+    """Abre o procedimento, pula os grupos que já estão na ficha técnica, adiciona os
+    que faltam, salva e reabre o procedimento para conferir se tudo ficou gravado.
+    Devolve (adicionados, ja_existiam) com os nomes da planilha."""
     wait = WebDriverWait(driver, 15)
 
-    # 1. Busca o procedimento
-    etapa("Buscando o procedimento")
-    driver.get(URL_LISTA)
-    campo_busca = wait.until(EC.element_to_be_clickable((By.ID, "nomeTipoProcedimento")))
-    campo_busca.clear()
-    campo_busca.send_keys(nome_proc)
+    abrir_ficha(driver, nome_proc)
 
-    # 2. Clica em Pesquisar
-    driver.find_element(By.XPATH, "//button[@type='submit' and contains(@class,'btn-light-primary')]").click()
-    time.sleep(2)
+    # Ao entrar: o que já está vinculado não é adicionado de novo (evita duplicar
+    # quando o procedimento é reprocessado depois de um erro ou de uma queda).
+    existentes = set(grupos_na_ficha(driver))
+    pendentes, ja_existiam, vistos = [], [], set()
+    for grupo in grupos:
+        nome = normalizar(grupo["grupo"])
+        if nome in vistos:
+            continue  # mesmo grupo repetido na planilha
+        vistos.add(nome)
+        (ja_existiam if nome in existentes else pendentes).append(grupo)
+    if ja_existiam:
+        print(f"  Já vinculados no sistema: {', '.join(g['grupo'] for g in ja_existiam)}")
+    if not pendentes:
+        etapa("Todos os grupos já estavam vinculados")
+        return [], [g["grupo"] for g in ja_existiam]
 
-    # 3. Clica no primeiro botão Editar da lista
-    etapa("Abrindo o procedimento")
-    try:
-        botao_editar = wait.until(EC.element_to_be_clickable(
-            (By.CSS_SELECTOR, "a.visualizar-procedimento")
-        ))
-    except TimeoutException:
-        raise NaoEncontrado("procedimento não encontrado na busca")
-    driver.execute_script("arguments[0].click();", botao_editar)
-    time.sleep(2)
-
-    # 4. Clica na aba Ficha técnica
-    aba_ficha = wait.until(EC.element_to_be_clickable(
-        (By.XPATH, "//a[@href='#movimentacao-estoque']")
-    ))
-    driver.execute_script("arguments[0].click();", aba_ficha)
-    time.sleep(1)
-
-    for i, grupo in enumerate(grupos, start=1):
-        atualizar(etapa=f"Grupo {i}/{len(grupos)}: {grupo['grupo']}")
-        adicionar_grupo(driver, nome_proc, grupo)
+    nomes_na_ficha = {}  # nome da planilha -> nome (normalizado) com que entrou na ficha
+    for i, grupo in enumerate(pendentes, start=1):
+        atualizar(etapa=f"Grupo {i}/{len(pendentes)}: {grupo['grupo']}")
+        nomes_na_ficha[grupo["grupo"]] = adicionar_grupo(driver, nome_proc, grupo)
 
     # 11. Depois de adicionar todos os grupos do procedimento, salva
     # o formulário do procedimento (botão de submit da tela, não o
@@ -593,7 +758,34 @@ def vincular_procedimento(driver, nome_proc, grupos):
         (By.CSS_SELECTOR, "button[type='submit'][name='_method'][value='post']")
     ))
     driver.execute_script("arguments[0].click();", botao_salvar_procedimento)
-    time.sleep(2)
+
+    # 12. Espera a resposta do sistema: modal de sucesso (ícone swal2-success) ou erro.
+    def resposta(d):
+        for icone in d.find_elements(By.CSS_SELECTOR, ".modal.show .swal2-success"):
+            if icone.is_displayed():
+                return "ok"
+        if d.find_elements(By.CSS_SELECTOR, ".swal2-error, .toast-error, .alert-danger, .is-invalid"):
+            if mensagens_da_tela(d):
+                return "erro"
+        return False
+
+    try:
+        resultado = WebDriverWait(driver, 20).until(resposta)
+    except TimeoutException:
+        resultado = None
+        print("  Sem modal de sucesso após salvar — conferindo direto no sistema")
+    if resultado == "erro":
+        raise FalhaVerificacao(f"sistema recusou o salvamento: {mensagens_da_tela(driver)}")
+
+    # 13. Reabre o procedimento e confere se todos os grupos ficaram gravados.
+    etapa("Conferindo o vínculo no sistema")
+    abrir_ficha(driver, nome_proc)
+    gravados = set(grupos_na_ficha(driver))
+    faltando = [nome for nome, na_ficha in nomes_na_ficha.items() if na_ficha not in gravados]
+    if faltando:
+        raise FalhaVerificacao(f"após salvar, não ficaram vinculados: {', '.join(faltando)}")
+
+    return list(nomes_na_ficha), [g["grupo"] for g in ja_existiam]
 
 
 def _sessao_viva(driver):
@@ -604,32 +796,28 @@ def _sessao_viva(driver):
         return False
 
 
-def processar_procedimento(driver, col_status, nome_proc, dados, tentativa, fila):
-    """Vincula os grupos e grava o Status. Erro com a sessão viva: devolve o
-    procedimento à fila (até MAX_TENTATIVAS) ou marca 'erro'. Sessão morta:
+def processar_procedimento(driver, colunas, nome_proc, dados, tentativa, fila):
+    """Vincula os grupos e grava Status + Detalhe. Erro com a sessão viva: devolve o
+    procedimento à fila (até MAX_TENTATIVAS) ou marca 'erro' com o motivo. Como os
+    grupos já vinculados são pulados, tentar de novo não duplica nada. Sessão morta:
     levanta a exceção para o navegador reabrir."""
     linhas = dados["linhas"]
     grupos = dados["grupos"]
-    avisos_antes = progresso["avisos"]
-    salvou = False
+    avisos_antes = len(avisos_execucao)
     try:
-        vincular_procedimento(driver, nome_proc, grupos)
-        salvou = True
-        etapa("Marcando 'cadastrado' na planilha")
-        marcar_status(linhas, col_status, "cadastrado")
+        adicionados, ja_existiam = vincular_procedimento(driver, nome_proc, grupos)
     except Exception as e:
         print(f"  ERRO no procedimento '{nome_proc}': {type(e).__name__}: {e}")
-        motivo = resumo_erro(e)
-        if not salvou and not isinstance(e, NaoEncontrado) and not _sessao_viva(driver):
+        conhecido = isinstance(e, (NaoEncontrado, FalhaVerificacao))
+        if not conhecido and not _sessao_viva(driver):
             raise  # Chrome caiu: reabre o navegador e o procedimento volta para a fila
 
         salvar_print_erro(driver, nome_proc)
-        if isinstance(e, NaoEncontrado):
-            motivo = str(e)  # não adianta tentar de novo: vai direto pra 'erro'
-        elif salvou:
-            motivo += " — falhou DEPOIS de salvar: confira no sistema se os grupos foram vinculados"
-        elif tentativa < MAX_TENTATIVAS:
-            registrar_evento(AMARELO, f"↻ {nome_proc} — {motivo} — tentando de novo ({tentativa}/{MAX_TENTATIVAS})")
+        motivo = str(e) if conhecido else resumo_erro(e)
+        # NaoEncontrado: tentar de novo não adianta, vai direto pra 'erro'
+        if not isinstance(e, NaoEncontrado) and tentativa < MAX_TENTATIVAS:
+            registrar_evento(AMARELO, f"↻ {nome_proc} — {motivo[:90]} — tentando de novo "
+                                      f"({tentativa}/{MAX_TENTATIVAS})")
             fila.append((nome_proc, dados, tentativa + 1))
             return
 
@@ -637,21 +825,35 @@ def processar_procedimento(driver, col_status, nome_proc, dados, tentativa, fila
             progresso["erros"] += 1
             progresso["grupos_feitos"] += len(grupos)
             erros_execucao.append((nome_proc, motivo))
-        registrar_evento(VERMELHO, f"✖ {nome_proc} — {motivo}")
+        registrar_evento(VERMELHO, f"✖ {nome_proc} — {motivo[:120]}")
+        detalhe = f"{datetime.now():%d/%m %H:%M} — {motivo}"
+        if tentativa > 1:
+            detalhe += f" (após {tentativa} tentativas)"
         try:
-            marcar_status(linhas, col_status, "erro")
+            marcar_status(linhas, colunas, "erro", detalhe)
         except Exception as erro_gravacao:
             print(f"  Falha ao gravar erro na planilha: {erro_gravacao}")
         return
+
+    avisos = [texto for _, texto in avisos_execucao[avisos_antes:]]
+    partes = []
+    if adicionados:
+        partes.append(f"vinculados e conferidos: {len(adicionados)}")
+    if ja_existiam:
+        partes.append(f"já estavam vinculados: {', '.join(ja_existiam)}")
+    if avisos:
+        partes.append("avisos: " + "; ".join(avisos))
+    etapa("Marcando 'cadastrado' na planilha")
+    marcar_status(linhas, colunas, "cadastrado", " | ".join(partes))
 
     with trava:
         progresso["concluidos"] += 1
         progresso["grupos_feitos"] += len(grupos)
         progresso["grupos_ok"] += len(grupos)
-        avisos = progresso["avisos"] - avisos_antes
     registrar_evento(AMARELO if avisos else VERDE,
-                     f"✔ {nome_proc} — {len(grupos)} grupo(s)"
-                     + (f", {avisos} aviso(s) de produto padrão" if avisos else ""))
+                     f"✔ {nome_proc} — {len(adicionados)} grupo(s) novo(s)"
+                     + (f", {len(ja_existiam)} já existia(m)" if ja_existiam else "")
+                     + (f", {len(avisos)} aviso(s) de produto padrão" if avisos else ""))
 
 
 def imprimir_resumo():
@@ -680,7 +882,7 @@ def imprimir_resumo():
         print(f"\n  Log completo: {log_arquivo.name}")
 
 
-def rodar_fila(fila, col_status):
+def rodar_fila(fila, colunas):
     """Processa a fila; se o Chrome cair, reabre a sessão e continua de onde parou."""
     while fila:
         driver = None
@@ -700,7 +902,7 @@ def rodar_fila(fila, col_status):
                 # nada a fazer na tela, só marca como processado pra não reentrar
                 # na fila em execuções futuras.
                 if not grupos:
-                    marcar_status(dados["linhas"], col_status, "cadastrado")
+                    marcar_status(dados["linhas"], colunas, "cadastrado", "sem grupo de equivalência")
                     with trava:
                         progresso["sem_grupo"] += 1
                     print(f"\n'{nome_proc}' sem grupo de equivalência — marcado como cadastrado.")
@@ -711,7 +913,7 @@ def rodar_fila(fila, col_status):
                       + (f" (tentativa {tentativa}/{MAX_TENTATIVAS})" if tentativa > 1 else ""))
                 atualizar(status="trabalhando", procedimento=f"{nome_proc} ({len(grupos)} gr.)",
                           etapa="", desde=time.time())
-                processar_procedimento(driver, col_status, nome_proc, dados, tentativa, fila)
+                processar_procedimento(driver, colunas, nome_proc, dados, tentativa, fila)
                 atual = None
 
         except Exception as e:
@@ -736,7 +938,7 @@ def rodar_fila(fila, col_status):
 def executar():
     global painel_ativo, log_arquivo
 
-    col_status, procedimentos = carregar_procedimentos()
+    colunas, procedimentos = carregar_procedimentos()
 
     if not procedimentos:
         print("Nenhum procedimento encontrado.")
@@ -764,7 +966,7 @@ def executar():
 
     interrompido = False
     try:
-        rodar_fila(fila, col_status)
+        rodar_fila(fila, colunas)
     except KeyboardInterrupt:
         # O procedimento em andamento não foi marcado: entra de novo na próxima execução
         interrompido = True

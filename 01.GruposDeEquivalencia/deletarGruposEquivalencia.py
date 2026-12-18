@@ -19,6 +19,9 @@ from selenium.webdriver.common.action_chains import ActionChains
 
 # Exclui TODOS os grupos de equivalência da clínica abaixo, com vários navegadores.
 CLINICA = "BRASILIA - GRUPO MANDIC"
+# Login do Clínica nas Nuvens (o app de Planos troca pelo login escolhido na tela)
+USUARIO = "mmerlo++++dpegoraro@bionexo.com"
+SENHA = "CNN@foguete"
 
 URL_BASE = "https://app.clinicanasnuvens.com.br"
 URL_LISTA = f"{URL_BASE}/grupo-equivalencia/lista"
@@ -85,7 +88,8 @@ def print(*args, sep=" ", end="\n", **kwargs):
             hora = f"{datetime.now():%H:%M:%S}"
             for linha in mensagem.split("\n"):
                 if linha:
-                    log_arquivo.write(f"{hora} {re.sub(r'\033\[[0-9;?]*[A-Za-z]', '', linha)}\n")
+                    limpa = re.sub(r"\033\[[0-9;?]*[A-Za-z]", "", linha)  # tira cores do terminal
+                    log_arquivo.write(f"{hora} {limpa}\n")
             log_arquivo.flush()
         if not painel_ativo:
             builtins.print(mensagem, end=end, **kwargs)
@@ -371,12 +375,12 @@ def abrir_sessao():
         campo_email = wait.until(EC.presence_of_element_located(
             (By.XPATH, "/html/body/div[1]/div/div[2]/div[1]/div/div[3]/form/div[1]/input")
         ))
-        campo_email.send_keys("mmerlo++++dpegoraro@bionexo.com")
+        campo_email.send_keys(USUARIO)
         driver.find_element(By.XPATH, "/html/body/div[1]/div/div[2]/div[1]/div/div[3]/form/div[2]/button").click()
 
         campo_senha = wait.until(EC.element_to_be_clickable((By.ID, "password")))
         campo_senha.click()
-        campo_senha.send_keys("CNN@foguete")
+        campo_senha.send_keys(SENHA)
         driver.find_element(By.XPATH, "/html/body/div[1]/div/div[2]/div[1]/div/div[4]/form/div[4]/button").click()
         time.sleep(5)
 

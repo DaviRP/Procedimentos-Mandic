@@ -1,0 +1,495 @@
+08:45:34 13 questionário(s) a cadastrar na clínica 'SÃO PAULO - GRUPO MANDIC'.
+08:45:34 Modo headless: o Chrome roda sem abrir janela.
+08:45:37 Abrindo página de login...
+08:45:46 E-mail preenchido, avançando para senha...
+08:45:53 Login realizado com sucesso.
+08:46:03 Clínica 'SÃO PAULO - GRUPO MANDIC' selecionada.
+08:46:19 
+[1/13] Anamnese DTM (11 perguntas)
+08:46:21   Nome do modelo preenchido.
+08:46:23     (1/11) + Qual a queixa principal ou motivo da consulta?
+08:46:25     (2/11) + Quantos tratamentos você foi submetido?
+08:46:27     (3/11) + O que deixou de fazer por causa dessa queixa?
+08:46:29     (4/11) + O paciente foi encaminhado por:
+08:46:31     (5/11) + História Pregressa da Moléstia Atual (HPMA)- (Caracterize os fatos que se relacionam a ( queixa(s) atual ( em ordem cronológica de ocorrência, detalhando cada aspecto diretamente relacionado à queixa.
+08:46:33     (6/11) + Local da Dor: Últimos 30 dias (Marque tudo o que se aplica) - Lado Direito
+08:46:35     (7/11) + Local da Dor: Últimos 30 dias (Marque tudo o que se aplica) - Lado Esquerdo
+08:46:37     (8/11) + Localização da Cefaléia: Últimos 30 Dias (Marque tudo o que se aplica)
+08:46:39     (9/11) + Padrão de Abertura-Fechamento (Complementar; Escolha todos que se aplicarem)
+08:46:41     (10/11) + Hipóteses diagnóstica (sindrômica, topográfica, fatores de risco)
+08:46:43     (11/11) + Condultas terapêuticas:
+08:46:50   Salvo com 11 pergunta(s). (https://app.clinicanasnuvens.com.br/anamnese)
+08:46:50   Média 30.6s/questionário — ETA 6.1 min
+08:46:50 
+[2/13] Anamnese Cirurgia (27 perguntas)
+08:46:52   Nome do modelo preenchido.
+08:46:54     (1/27) + Qual a queixa principal ou motivo da consulta?
+08:46:56     (2/27) + Algum problema de saúde para o qual faz acompanhamento médico?
+08:46:58     (3/27) + É acompanhado(a) atualmente por algum médico ou especialista?
+08:47:09     (4/27) NÃO ENCONTRADA: Histórico médico – Já realizou alguma cirurgia? Se sim, qual(is)?
+08:47:10     (5/27) + Está tomando algum medicamento (anti-inflamatório, corticoide, etc.)?
+08:47:12     (6/27) + Está grávida? Se sim, qual o tempo de gestação?
+08:47:14     (7/27) + Com que frequência você consome bebidas alcoólicas?
+08:47:16     (8/27) + Você faz uso de cigarro ou outros produtos derivados do tabaco?
+08:47:27     (9/27) NÃO ENCONTRADA: Faz uso de remédios para dormir?
+08:47:37     (10/27) NÃO ENCONTRADA: Tem problemas de pressão arterial?
+08:47:39     (11/27) + Possui alguma alergia? Se sim, a que é alérgico(a)?
+08:47:41     (12/27) + Já teve alguma das seguintes doenças ou condições?
+08:47:42     (13/27) + Tem ou teve convulsão?
+08:47:44     (14/27) + Tem ou teve algum problema cardíaco?
+08:47:46     (15/27) + Tem ou teve desmaio?
+08:47:48     (16/27) + Tem ou teve diabetes?
+08:47:50     (17/27) + Tem ou teve febre reumática?
+08:47:52     (18/27) + Tem alergia a lactose?
+08:47:54     (19/27) + Tem sopro ou outra doença no coração?
+08:47:56     (20/27) + Doença dos rins?
+08:47:58     (21/27) + Já tomou antibiótico?
+08:48:00     (22/27) + A vacinação está em dia?
+08:48:02     (23/27) + Tem febre com frequência?
+08:48:04     (24/27) + Bronquite ou asma?
+08:48:06     (25/27) + Anemia ?
+08:48:17     (26/27) NÃO ENCONTRADA: Toma antidepressivo?
+08:48:18     (27/27) + Avaliação Bucal - Outras observações:
+08:48:25   Salvo com 23 pergunta(s). (https://app.clinicanasnuvens.com.br/anamnese)
+08:48:25   Média 62.7s/questionário — ETA 11.5 min
+08:48:25 
+[3/13] Anamnese Estomatologia (12 perguntas)
+08:48:27   Nome do modelo preenchido.
+08:48:29     (1/12) + Qual a queixa principal ou motivo da consulta?
+08:48:31     (2/12) + História da doença atual:
+08:48:33     (3/12) + Antecedentes familiares:
+08:48:35     (4/12) + Antecedentes mórbidos:
+08:48:37     (5/12) + Hábitos e vícios:
+08:48:39     (6/12) + Estado geral: (biótipo, Peso x Altura, ambulação, postura, respiração:
+08:48:41     (7/12) + Lesão Fundamental, forma, limites, cor, tamanho, base, consistência, textura, contorno, bordas, número, localização:
+08:48:43     (8/12) + Hipóteses de diagnósticos:
+08:48:45     (9/12) + Exames complementares:
+08:48:47     (10/12) + Resultados de exames:
+08:48:49     (11/12) + Diagnóstico final:
+08:48:51     (12/12) + Prognóstico:
+08:48:58   Salvo com 12 pergunta(s). (https://app.clinicanasnuvens.com.br/anamnese)
+08:48:58   Média 52.8s/questionário — ETA 8.8 min
+08:48:58 
+[4/13] Formulário do Centro Cirúrgico – Pré-operatório (8 perguntas)
+08:49:00   Nome do modelo preenchido.
+08:49:02     (1/8) + Procedimento cirúrgico:
+08:49:04     (2/8) + Pressão arterial (PA)- mmHg
+08:49:06     (3/8) + Frequência cardíaca (FC) - bpm
+08:49:08     (4/8) + Saturação de oxigênio (SpO₂) %
+08:49:10     (5/8) + Temperatura °C
+08:49:12     (6/8) + Glicemia capilar mg/dL
+08:49:14     (7/8) + Medicações pré-operatórias: informe o medicamento, a dose e o horário.
+08:49:15     (8/8) + OBSERVAÇÕES DE ENFERMAGEM:
+08:49:22   Salvo com 8 pergunta(s). (https://app.clinicanasnuvens.com.br/anamnese)
+08:49:22   Média 45.7s/questionário — ETA 6.9 min
+08:49:22 
+[5/13] Anamnese de Implantodontia (33 perguntas)
+08:49:24   Nome do modelo preenchido.
+08:49:26     (1/33) + Possui alguma doença atualmente? Se sim, qual(is)?
+08:49:28     (2/33) + É acompanhado(a) atualmente por algum médico ou especialista?
+08:49:30     (3/33) + Algum problema de saúde para o qual faz acompanhamento médico?
+08:49:32     (4/33) + Outras observações sobre o histórico médico?
+08:49:43     (5/33) NÃO ENCONTRADA: Toma algum medicamento (seja com receita ou sem receita médica)?
+08:49:53     (6/33) NÃO ENCONTRADA: Está tomando algum medicamento para afinar o sangue (anticoagulante)?
+08:50:03     (7/33) NÃO ENCONTRADA: Toma algum medicamento para os ossos? (Cálcio, Alendronato, Forteo, etc.)
+08:50:14     (8/33) NÃO ENCONTRADA: É alérgico a algum medicamento, cosmético, alimento ou anestesia?
+08:50:24     (9/33) NÃO ENCONTRADA: Já sofreu alguma cirurgia hospitalar?
+08:50:25     (10/33) + Está grávida? Se sim, qual o tempo de gestação?
+08:50:27     (11/33) + Faz uso de anticoncepcionais? Se sim, qual?
+08:50:29     (12/33) + Você faz uso de cigarro ou outros produtos derivados do tabaco?
+08:50:31     (13/33) + Possui alguma alergia? Se sim, a que é alérgico(a)?
+08:50:33     (14/33) + Tem ou teve hemorragia?
+08:50:35     (15/33) + Você usa ou já usou algum tipo de droga ou substância ilícita?
+08:50:37     (16/33) + Já teve algum problema de cicatrização? Se sim, em qual situação?
+08:50:40     (17/33) + Já foi submetido(a) à anestesia local para tratamento odontológico?
+08:50:42     (18/33) + Já foi submetido(a) à anestesia geral?
+08:50:44     (19/33) + Possui histórico familiar de doenças sistêmicas? Se sim, qual doença e qual o grau de parentesco?
+08:50:46     (20/33) + Já teve alguma das seguintes doenças ou condições?
+08:50:48     (21/33) + Qual o seu tipo sanguíneo?
+08:50:50     (22/33) + Quando foi sua última visita ao dentista?
+08:50:52     (23/33) + Concluiu o tratamento odontológico anterior?
+08:51:02     (24/33) NÃO ENCONTRADA: Aperta ou range os dentes?
+08:51:13     (25/33) NÃO ENCONTRADA: Sente dor nas áreas temporais, face, ATM, sinusite?
+08:51:14     (26/33) + Sente dor de cabeça constante?
+08:51:16     (27/33) + Prática algum dos hábitos baixo:
+08:51:18     (28/33) + Com que frequência realiza a escovação dental?
+08:51:20     (29/33) + História Odontológica - Foi submetido à anestesia local para tratamento odontológico?
+08:51:22     (30/33) + Já sofreu alguma cirurgia na boca?
+08:51:24     (31/33) + Já teve algum problema na gengiva
+08:51:35     (32/33) NÃO ENCONTRADA: Há sangramento gengival frequente?
+08:51:45     (33/33) NÃO ENCONTRADA: Cálculo/retração gengival visível?
+08:51:53   Salvo com 24 pergunta(s). (https://app.clinicanasnuvens.com.br/anamnese)
+08:51:53   Média 66.6s/questionário — ETA 8.9 min
+08:51:53 
+[6/13] Anamnese Periodontia (19 perguntas)
+08:51:55   Nome do modelo preenchido.
+08:51:57     (1/19) + Possui alguma doença atualmente? Se sim, qual(is)?
+08:51:59     (2/19) + Algum problema de saúde para o qual faz acompanhamento médico?
+08:52:01     (3/19) + É acompanhado(a) atualmente por algum médico ou especialista?
+08:52:03     (4/19) + Outras observações sobre o histórico médico?
+08:52:13     (5/19) NÃO ENCONTRADA: Já sofreu alguma cirurgia hospitalar?
+08:52:15     (6/19) + Está grávida? Se sim, qual o tempo de gestação?
+08:52:17     (7/19) + Faz uso de anticoncepcionais? Se sim, qual?
+08:52:27     (8/19) NÃO ENCONTRADA: Está tomando algum medicamento para afinar o sangue (anticoagulante)?
+08:52:29     (9/19) + Você faz uso de cigarro ou outros produtos derivados do tabaco?
+08:52:31     (10/19) + Possui alguma alergia? Se sim, a que é alérgico(a)?
+08:52:42     (11/19) NÃO ENCONTRADA: É alérgico a algum medicamento, cosmético, alimento ou anestesia?
+08:52:52     (12/19) NÃO ENCONTRADA: Toma algum medicamento para os ossos? (Cálcio, Alendronato, Forteo, etc.)
+08:53:02     (13/19) NÃO ENCONTRADA: Toma algum medicamento (seja com receita ou sem receita médica)?
+08:53:04     (14/19) + Tem ou teve hemorragia?
+08:53:06     (15/19) + Já teve algum problema de cicatrização? Se sim, em qual situação?
+08:53:08     (16/19) + Já foi submetido(a) à anestesia local para tratamento odontológico?
+08:53:10     (17/19) + Já foi submetido(a) à anestesia geral?
+08:53:12     (18/19) + Já teve alguma das seguintes doenças?
+08:53:14     (19/19) + Qual o seu tipo sanguíneo?
+08:53:20   Salvo com 14 pergunta(s). (https://app.clinicanasnuvens.com.br/anamnese)
+08:53:20   Média 70.1s/questionário — ETA 8.2 min
+08:53:20 
+[7/13] Anamnese Odontopediatria (33 perguntas)
+08:53:22   Nome do modelo preenchido.
+08:53:24     (1/33) + Algum problema de saúde para o qual faz acompanhamento médico?
+08:53:26     (2/33) + É acompanhado(a) atualmente por algum médico ou especialista?
+08:53:28     (3/33) + Outras observações sobre o histórico médico?
+08:53:30     (4/33) + Possui alguma doença atualmente? Se sim, qual(is)?
+08:53:32     (5/33) + Possui histórico familiar de doenças sistêmicas? Se sim, qual doença e qual o grau de parentesco?
+08:53:34     (6/33) + Tem ou teve alguma doença infecciosa e/ou contagiosa? (Hepatite, AIDS, DSTs, tuberculose, HPV...)?
+08:53:36     (7/33) + Já teve alguma das seguintes doenças?
+08:53:38     (8/33) + Tem ou teve hemorragia?
+08:53:40     (9/33) + A vacinação está em dia?
+08:53:42     (10/33) + Foi realizado pré-natal? Se sim, a partir de que mês foi realizado o pré-natal?
+08:53:44     (11/33) + Durante a gestação, teve aumento ou queda de pressão?
+08:53:46     (12/33) + Durante a gestação, teve ameaça de aborto? Se sim, em que mês ocorreu?
+08:53:48     (13/33) + Durante a gestação, teve alguma doença infecciosa? Se sim, qual doença e em que mês ocorreu?
+08:53:50     (14/33) + Durante a gestação, ingeriu algum medicamento? Se sim, qual medicamento e em que mês foi utilizado?
+08:53:52     (15/33) + Quando foi a última visita ao dentista e por qual motivo?
+08:54:03     (16/33) NÃO ENCONTRADA: Aperta ou range os dentes?
+08:54:13     (17/33) NÃO ENCONTRADA: Ardência/queimação em boca?
+08:54:15     (18/33) + Quando apareceu o primeiro dente?
+08:54:25     (19/33) NÃO ENCONTRADA: Sente dor de dente?
+08:54:27     (20/33) + Sofreu trauma na região de face?
+08:54:29     (21/33) + Possui histórico familiar de anomalias? Se sim, qual anomalia e qual o grau de parentesco?
+08:54:31     (22/33) + Quantas vezes ao dia escova os dentes?
+08:54:33     (23/33) + Utiliza pasta de dente?
+08:54:35     (24/33) + O paciente utiliza algum destes hábitos: chupeta, mamadeira ou chupa o dedo?
+08:54:37     (25/33) + A criança já foi ou está sendo amamentada?
+08:54:39     (26/33) + Toma bebidas açucaradas (Ex.:achocolatado, refrigerante, suco de caixa)
+08:54:41     (27/33) + Consumiu açúcar antes dos 2 anos de idade?
+08:54:43     (28/33) + Outras observações sobre hábitos?
+08:54:45     (29/33) + Já foi submetido(a) à anestesia local para tratamento odontológico?
+08:54:47     (30/33) + Apresenta comportamento de autoagressão?
+08:54:49     (31/33) + Come sozinho(a)?
+08:54:51     (32/33) + Sabe engolir?
+08:54:53     (33/33) + Permitiu o tratamento odontológico anterior?
+08:54:59   Salvo com 30 pergunta(s). (https://app.clinicanasnuvens.com.br/anamnese)
+08:54:59   Média 74.3s/questionário — ETA 7.4 min
+08:54:59 
+[8/13] Anamnese Dentística (28 perguntas)
+08:55:01   Nome do modelo preenchido.
+08:55:03     (1/28) + Possui alguma doença atualmente? Se sim, qual(is)?
+08:55:05     (2/28) + Algum problema de saúde para o qual faz acompanhamento médico?
+08:55:07     (3/28) + Outras observações sobre o histórico médico?
+08:55:18     (4/28) NÃO ENCONTRADA: Já sofreu alguma cirurgia hospitalar?
+08:55:20     (5/28) + Está grávida? Se sim, qual o tempo de gestação?
+08:55:21     (6/28) + Durante a gestação, teve aumento ou queda de pressão?
+08:55:23     (7/28) + Faz uso de anticoncepcionais? Se sim, qual?
+08:55:25     (8/28) + Você faz uso de cigarro ou outros produtos derivados do tabaco?
+08:55:36     (9/28) NÃO ENCONTRADA: É alérgico a algum medicamento, cosmético, alimento ou anestesia?
+08:55:38     (10/28) + Possui alguma alergia? Se sim, a que é alérgico(a)?
+08:55:40     (11/28) + Tem ou teve hemorragia?
+08:55:42     (12/28) + Você usa ou já usou algum tipo de droga ou substância ilícita?
+08:55:44     (13/28) + Já teve algum problema de cicatrização? Se sim, em qual situação?
+08:55:46     (14/28) + Já foi submetido(a) à anestesia geral?
+08:55:48     (15/28) + Já foi submetido(a) à anestesia local para tratamento odontológico?
+08:55:50     (16/28) + Já teve alguma das seguintes doenças ou condições?
+08:55:52     (17/28) + Qual o seu tipo sanguíneo?
+08:55:54     (18/28) + Quando foi a última visita ao dentista e por qual motivo?
+08:55:55     (19/28) + Concluiu o tratamento odontológico anterior?
+08:56:06     (20/28) NÃO ENCONTRADA: Aperta ou range os dentes?
+08:56:08     (21/28) + Acorda com dor de cabeça?
+08:56:19     (22/28) NÃO ENCONTRADA: Sente dores ou dificuldades durante a mastigação?
+08:56:29     (23/28) NÃO ENCONTRADA: Sente dor de dente?
+08:56:39     (24/28) NÃO ENCONTRADA: Sente dor ou dificuldade ao abrir a boca?
+08:56:40     (25/28) + Prática algum dos hábitos baixo:
+08:56:42     (26/28) + Quantas vezes ao dia escova os dentes?
+08:56:44     (27/28) + Já sofreu alguma cirurgia na boca?
+08:56:46     (28/28) + Já teve algum problema na gengiva
+08:56:53   Salvo com 22 pergunta(s). (https://app.clinicanasnuvens.com.br/anamnese)
+08:56:53   Média 79.2s/questionário — ETA 6.6 min
+08:56:53 
+[9/13] Anamnese Harmonização Orofacial (43 perguntas)
+08:56:55   Nome do modelo preenchido.
+08:56:57     (1/43) + Algum problema de saúde para o qual faz acompanhamento médico?
+08:56:59     (2/43) + É acompanhado(a) atualmente por algum médico ou especialista?
+08:57:01     (3/43) + Está tomando algum medicamento (anti-inflamatório, corticoide, etc.)?
+08:57:03     (4/43) + Possui alguma alergia? Se sim, a que é alérgico(a)?
+08:57:05     (5/43) + Tem alergia a lactose?
+08:57:07     (6/43) + Já tomou antibiótico?
+08:57:09     (7/43) + Tem sopro ou outra doença no coração?
+08:57:11     (8/43) + Doença dos rins?
+08:57:13     (9/43) + Problemas de tireoide?
+08:57:15     (10/43) + Teve ou tem alguma doença no fígado?
+08:57:17     (11/43) + Bronquite ou asma?
+08:57:19     (12/43) + Teve ou tem tuberculose?
+08:57:21     (13/43) + Tem febre com frequência?
+08:57:23     (14/43) + Tem ou teve diabetes?
+08:57:25     (15/43) + Anemia ?
+08:57:27     (16/43) + Epilepsia ou convulsões?
+08:57:29     (17/43) + Tem ou teve alguma doença infecciosa e/ou contagiosa? (Hepatite, AIDS, DSTs, tuberculose, HPV...)?
+08:57:40     (18/43) NÃO ENCONTRADA: Reumatismo ou Febre Reumática?
+08:57:50     (19/43) NÃO ENCONTRADA: Tem alergias a ovo?
+08:58:00     (20/43) NÃO ENCONTRADA: É portador de marca-passo?
+08:58:11     (21/43) NÃO ENCONTRADA: Tem problemas de pressão arterial?
+08:58:12     (22/43) + Você usa ou já usou algum tipo de droga ou substância ilícita?
+08:58:14     (23/43) + Já foi submetido(a) à anestesia local para tratamento odontológico?
+08:58:16     (24/43) + Você faz uso de cigarro ou outros produtos derivados do tabaco?
+08:58:27     (25/43) NÃO ENCONTRADA: Toma bebida alcoólica?
+08:58:28     (26/43) + Com que frequência você consome bebidas alcoólicas?
+08:58:39     (27/43) NÃO ENCONTRADA: Toma antidepressivo?
+08:58:49     (28/43) NÃO ENCONTRADA: Já fez tratamento psicológico ou psiquiátrico?
+08:58:59     (29/43) NÃO ENCONTRADA: Faz uso de remédios para dormir?
+08:59:01     (30/43) + Está grávida? Se sim, qual o tempo de gestação?
+08:59:12     (31/43) NÃO ENCONTRADA: Você já fez algum tipo de preenchimento facial, aplicação de toxina botulínica ou enxerto?
+08:59:22     (32/43) NÃO ENCONTRADA: Pratica esportes?
+08:59:32     (33/43) NÃO ENCONTRADA: Usa ou já usou ácido na pele?
+08:59:42     (34/43) NÃO ENCONTRADA: Costuma tomar sol?
+08:59:53     (35/43) NÃO ENCONTRADA: Possui alguma doença autoimune?
+08:59:54     (36/43) + Já teve algum problema de cicatrização? Se sim, em qual situação?
+09:00:05     (37/43) NÃO ENCONTRADA: Possui algum queloide?
+09:00:15     (38/43) NÃO ENCONTRADA: Facilidade em formar hematoma?
+09:00:25     (39/43) NÃO ENCONTRADA: Possui alguma disfunção hormonal?
+09:00:36     (40/43) NÃO ENCONTRADA: Cuidados estéticos diários?
+09:00:46     (41/43) NÃO ENCONTRADA: Fez uso de Roacutan nos últimos seis meses?
+09:00:47     (42/43) + Você costuma apresentar aftas, herpes ou feridas na boca?
+09:00:49     (43/43) + Qual a queixa principal ou motivo da consulta?
+09:00:56   Salvo com 25 pergunta(s). (https://app.clinicanasnuvens.com.br/anamnese)
+09:00:56   Média 97.4s/questionário — ETA 6.5 min
+09:00:56 
+[10/13] Anamnese Endodontia (29 perguntas)
+09:00:58   Nome do modelo preenchido.
+09:00:59     (1/29) + Possui alguma doença atualmente? Se sim, qual(is)?
+09:01:01     (2/29) + Algum problema de saúde para o qual faz acompanhamento médico?
+09:01:03     (3/29) + É acompanhado(a) atualmente por algum médico ou especialista?
+09:01:14     (4/29) NÃO ENCONTRADA: Está fazendo uso de alguma medicação?
+09:01:24     (5/29) NÃO ENCONTRADA: Já esteve internado / operado?
+09:01:26     (6/29) + Está grávida? Se sim, qual o tempo de gestação?
+09:01:28     (7/29) + Faz uso de anticoncepcionais? Se sim, qual?
+09:01:30     (8/29) + Você faz uso de cigarro ou outros produtos derivados do tabaco?
+09:01:41     (9/29) NÃO ENCONTRADA: É alérgico a algum medicamento, cosmético, alimento ou anestesia?
+09:01:42     (10/29) + Possui alguma alergia? Se sim, a que é alérgico(a)?
+09:01:44     (11/29) + Tem ou teve hemorragia?
+09:01:46     (12/29) + Você usa ou já usou algum tipo de droga ou substância ilícita?
+09:01:48     (13/29) + Já teve algum problema de cicatrização? Se sim, em qual situação?
+09:01:50     (14/29) + Já foi submetido(a) à anestesia local para tratamento odontológico?
+09:01:52     (15/29) + Já foi submetido(a) à anestesia geral?
+09:01:54     (16/29) + Já teve alguma das seguintes doenças?
+09:01:56     (17/29) + Qual o seu tipo sanguíneo?
+09:01:58     (18/29) + Exame Clínico - Condição da coroa:
+09:02:00     (19/29) + Exame Clínico - Coloração da coroa:
+09:02:02     (20/29) + Exame Clínico - Palpação coronária:
+09:02:04     (21/29) + Exame Clínico - Palpação apical:
+09:02:06     (22/29) + Exame Clínico - Mobilidade dental:
+09:02:08     (23/29) + Exame Clínico - Características da gengiva e mucosa:
+09:02:10     (24/29) + Exame Clínico - Condição periodontal:
+09:02:12     (25/29) + Exame Clínico - Percussão vertical:
+09:02:14     (26/29) + Exame Clínico - Percussão horizontal:
+09:02:16     (27/29) + Exame Clínico - Teste de sensibilidade:
+09:02:17     (28/29) + Exame Clínico - Natureza da dor:
+09:02:20     (29/29) + Avaliação Bucal - Outras observações:
+09:02:26   Salvo com 26 pergunta(s). (https://app.clinicanasnuvens.com.br/anamnese)
+09:02:26   Média 96.7s/questionário — ETA 4.8 min
+09:02:26 
+[11/13] Anamnese Prótese (27 perguntas)
+09:02:29   Nome do modelo preenchido.
+09:02:31     (1/27) + Qual a queixa principal ou motivo da consulta?
+09:02:33     (2/27) + Possui alguma doença atualmente? Se sim, qual(is)?
+09:02:34     (3/27) + É acompanhado(a) atualmente por algum médico ou especialista?
+09:02:45     (4/27) NÃO ENCONTRADA: Já esteve internado / operado?
+09:02:47     (5/27) + Está grávida? Se sim, qual o tempo de gestação?
+09:02:49     (6/27) + Faz uso de anticoncepcionais? Se sim, qual?
+09:02:51     (7/27) + Você faz uso de cigarro ou outros produtos derivados do tabaco?
+09:02:53     (8/27) + Possui alguma alergia? Se sim, a que é alérgico(a)?
+09:02:55     (9/27) + Tem ou teve hemorragia?
+09:02:56     (10/27) + Você usa ou já usou algum tipo de droga ou substância ilícita?
+09:02:58     (11/27) + Já teve algum problema de cicatrização? Se sim, em qual situação?
+09:03:00     (12/27) + Já foi submetido(a) à anestesia geral?
+09:03:11     (13/27) NÃO ENCONTRADA: É alérgico a algum medicamento, cosmético, alimento ou anestesia?
+09:03:13     (14/27) + Já teve alguma das seguintes doenças?
+09:03:15     (15/27) + Quando foi a última visita ao dentista e por qual motivo?
+09:03:17     (16/27) + Concluiu o tratamento odontológico anterior?
+09:03:27     (17/27) NÃO ENCONTRADA: Aperta ou range os dentes?
+09:03:38     (18/27) NÃO ENCONTRADA: Sente dores ou dificuldades durante a mastigação?
+09:03:48     (19/27) NÃO ENCONTRADA: Sente dor de dente?
+09:03:58     (20/27) NÃO ENCONTRADA: Sente dor ou dificuldade ao abrir a boca?
+09:03:59     (21/27) + Acorda com dor de cabeça?
+09:04:10     (22/27) NÃO ENCONTRADA: Possui o hábito de morder os lábios, bochechas, unhas ou objetos?
+09:04:12     (23/27) + Quantas vezes ao dia escova os dentes?
+09:04:14     (24/27) + Já foi submetido(a) à anestesia local para tratamento odontológico?
+09:04:16     (25/27) + Já teve algum problema na gengiva
+09:04:26     (26/27) NÃO ENCONTRADA: Há sangramento gengival frequente?
+09:04:28     (27/27) + Outras observações sobre o histórico médico?
+09:04:35   Salvo com 19 pergunta(s). (https://app.clinicanasnuvens.com.br/anamnese)
+09:04:35   Média 99.6s/questionário — ETA 3.3 min
+09:04:35 
+[12/13] Anamnese Pacientes Especiais (117 perguntas)
+09:04:36   Nome do modelo preenchido.
+09:04:47     (1/117) NÃO ENCONTRADA: Antecedentes familiares – Presença de anomalias? Se sim, quais?
+09:04:57     (2/117) NÃO ENCONTRADA: Antecedentes familiares – Presença de doenças sistêmicas? Se sim, quais?
+09:05:08     (3/117) NÃO ENCONTRADA: Gestação e nascimento (exclusivo para pacientes neurológicos) – A gestação foi planejada?
+09:05:18     (4/117) NÃO ENCONTRADA: Gestação e nascimento (exclusivo para pacientes neurológicos) – A gestação foi aceita pela família?
+09:05:28     (5/117) NÃO ENCONTRADA: Gestação e nascimento (exclusivo para pacientes neurológicos) – Realizou acompanhamento pré-natal? Se sim, a partir de qual mês?
+09:05:38     (6/117) NÃO ENCONTRADA: Gestação e nascimento (exclusivo para pacientes neurológicos) – Apresentou alguma doença infecciosa durante a gestação? Se sim, qual e em que mês?
+09:05:49     (7/117) NÃO ENCONTRADA: Gestação e nascimento (exclusivo para pacientes neurológicos) – Apresentou aumento ou queda da pressão arterial durante a gestação?
+09:05:59     (8/117) NÃO ENCONTRADA: Gestação e nascimento (exclusivo para pacientes neurológicos) – Fez uso de algum medicamento durante a gestação? Se sim, qual e em que mês?
+09:06:09     (9/117) NÃO ENCONTRADA: Gestação e nascimento (exclusivo para pacientes neurológicos) – Apresentou algum sangramento anormal durante a gestação? Se sim, em que mês?
+09:06:19     (10/117) NÃO ENCONTRADA: Gestação e nascimento (exclusivo para pacientes neurológicos) – Teve ameaça de aborto? Se sim, em que mês?
+09:06:30     (11/117) NÃO ENCONTRADA: Gestação e nascimento (exclusivo para pacientes neurológicos) – Qual foi o tipo de parto?
+09:06:40     (12/117) NÃO ENCONTRADA: Gestação e nascimento (exclusivo para pacientes neurológicos) – Apresentou algum sangramento anormal durante a gestação? Se sim, em que mês?
+09:06:50     (13/117) NÃO ENCONTRADA: Gestação e nascimento (exclusivo para pacientes neurológicos) – O bebê chorou logo após o nascimento?
+09:07:00     (14/117) NÃO ENCONTRADA: Gestação e nascimento (exclusivo para pacientes neurológicos) – O bebê apresentou falta de oxigênio ao nascer?
+09:07:11     (15/117) NÃO ENCONTRADA: Quais foram os dados do nascimento? Informe: Peso; Estatura; Perímetro cefálico; Índice de Apgar
+09:07:12     (16/117) + Gestação e nascimento (exclusivo para pacientes neurológicos) – Qual foi o parecer do pediatra ao nascimento?
+09:07:14     (17/117) + Gestação e nascimento (exclusivo para pacientes neurológicos) – O bebê realizou o teste do pezinho?
+09:07:25     (18/117) NÃO ENCONTRADA: Gestação e nascimento (exclusivo para pacientes neurológicos) – O bebê realizou o teste da orelhinha?
+09:07:26     (19/117) + Gestação e nascimento (exclusivo para pacientes neurológicos) – O bebê realizou o teste de audiometria?
+09:07:28     (20/117) + Gestação e nascimento (exclusivo para pacientes neurológicos) – O bebê realizou o teste do olhinho (avaliação visual)?
+09:07:39     (21/117) NÃO ENCONTRADA: Desenvolvimento infantil – O bebê sugou nas primeiras 24 horas após o nascimento?
+09:07:41     (22/117) + Desenvolvimento infantil – Com quantos meses sustentou a cabeça?
+09:07:51     (23/117) NÃO ENCONTRADA: Desenvolvimento infantil – Com quantos meses sentou-se sem apoio?
+09:08:02     (24/117) NÃO ENCONTRADA: Desenvolvimento infantil – Com quantos meses começou a rastejar?
+09:08:12     (25/117) NÃO ENCONTRADA: Desenvolvimento infantil – Com quantos meses começou a engatinhar?
+09:08:22     (26/117) NÃO ENCONTRADA: Desenvolvimento infantil – Com quantos meses ficou em pé sozinho?
+09:08:32     (27/117) NÃO ENCONTRADA: Desenvolvimento infantil – Com quantos meses começou a andar?
+09:08:42     (28/117) NÃO ENCONTRADA: Desenvolvimento infantil – Com quantos meses começou a balbuciar?
+09:08:53     (29/117) NÃO ENCONTRADA: Desenvolvimento infantil – Com quantos meses falou as primeiras palavras?
+09:09:03     (30/117) NÃO ENCONTRADA: Desenvolvimento infantil – Com quantos meses nasceu o primeiro dente?
+09:09:13     (31/117) NÃO ENCONTRADA: Desenvolvimento infantil – Com quantos meses adquiriu o controle dos esfíncteres?
+09:09:23     (32/117) NÃO ENCONTRADA: Desenvolvimento infantil – Apresenta locomoção normal?
+09:09:34     (33/117) NÃO ENCONTRADA: Desenvolvimento infantil – Apresenta desenvolvimento normal dos membros superiores e inferiores?
+09:09:44     (34/117) NÃO ENCONTRADA: Desenvolvimento infantil – Faz uso de algum aparelho ou dispositivo de apoio (próteses, muletas etc.)? Se sim, qual e há quanto tempo?
+09:09:54     (35/117) NÃO ENCONTRADA: Desenvolvimento infantil – Apresenta formato da cabeça dentro da normalidade?
+09:10:04     (36/117) NÃO ENCONTRADA: Histórico médico – Apresenta algum problema de saúde? Se sim, qual(is)?
+09:10:15     (37/117) NÃO ENCONTRADA: Histórico médico – Está realizando ou já realizou algum tratamento médico? Se sim, qual(is)?
+09:10:25     (38/117) NÃO ENCONTRADA: Histórico médico – Quais médicos especialistas acompanham o(a) paciente atualmente?
+09:10:35     (39/117) NÃO ENCONTRADA: Histórico médico – Já realizou alguma cirurgia? Se sim, qual(is)?
+09:10:45     (40/117) NÃO ENCONTRADA: Histórico médico – Já foi submetido(a) à anestesia geral? Se sim, quando e por qual motivo?
+09:10:56     (41/117) NÃO ENCONTRADA: Medicamentos em uso – Faz uso de alguma medicação? Se sim, informe o nome, a finalidade, os horários, a dosagem e a apresentação (líquido ou comprimido).
+09:11:06     (42/117) NÃO ENCONTRADA: Histórico médico – Apresenta alguma alergia? Se sim, a quê?
+09:11:16     (43/117) NÃO ENCONTRADA: Histórico médico – Tem ou já teve algum episódio de hemorragia?
+09:11:26     (44/117) NÃO ENCONTRADA: Histórico médico – Tem ou já teve episódios de convulsão?
+09:11:37     (45/117) NÃO ENCONTRADA: Histórico médico – Tem ou já teve episódios de desmaio?
+09:11:47     (46/117) NÃO ENCONTRADA: Histórico médico – Tem ou já teve algum problema cardíaco? Se sim, qual?
+09:11:57     (47/117) NÃO ENCONTRADA: Histórico médico – Tem ou já teve diabetes?
+09:12:08     (48/117) NÃO ENCONTRADA: Histórico médico – Tem ou já teve febre reumática?
+09:12:18     (49/117) NÃO ENCONTRADA: Sono – Dorme bem? Se sim, quantas horas por dia?
+09:12:28     (50/117) NÃO ENCONTRADA: Sono – Possui algum ritual ou hábito específico antes de dormir? Se sim, qual?
+09:12:38     (51/117) NÃO ENCONTRADA: Sono – Apresenta sono interrompido durante a noite?
+09:12:49     (52/117) NÃO ENCONTRADA: Sono – Apresenta episódios de enurese (perda involuntária de urina durante o sono)?
+09:12:59     (53/117) NÃO ENCONTRADA: Sono – Apresenta episódios de sonambulismo?
+09:13:09     (54/117) NÃO ENCONTRADA: Sono – Range os dentes durante o sono?
+09:13:19     (55/117) NÃO ENCONTRADA: Sono – Acorda com dor de cabeça?
+09:13:29     (56/117) NÃO ENCONTRADA: Sono – Há outras observações relevantes sobre o sono? Se sim, quais?
+09:13:40     (57/117) NÃO ENCONTRADA: Sono – Como você descreveria o perfil do sono do(a) paciente?
+09:13:50     (58/117) NÃO ENCONTRADA: Comportamento – Quais dos seguintes comportamentos o(a) paciente apresenta?
+09:14:00     (59/117) NÃO ENCONTRADA: Comportamento – Qual é a conduta dos responsáveis legais diante desses comportamentos?
+09:14:10     (60/117) NÃO ENCONTRADA: Comportamento – Com quem o(a) paciente permanece a maior parte do tempo?
+09:14:21     (61/117) NÃO ENCONTRADA: Comportamento – Com quem o(a) paciente tem melhor relacionamento?
+09:14:31     (62/117) NÃO ENCONTRADA: Comportamento – Com quem o(a) paciente tem mais dificuldade de relacionamento?
+09:14:41     (63/117) NÃO ENCONTRADA: Comportamento – O que o(a) paciente mais gosta de fazer?
+09:14:51     (64/117) NÃO ENCONTRADA: Comportamento – O que o(a) paciente menos gosta de fazer?
+09:15:02     (65/117) NÃO ENCONTRADA: Comportamento – Quais situações ou atitudes deixam o(a) paciente irritado(a)?
+09:15:12     (66/117) NÃO ENCONTRADA: Comportamento – Quais situações ou atitudes deixam o(a) paciente tranquilo(a)?
+09:15:22     (67/117) NÃO ENCONTRADA: Comportamento – Qual é a brincadeira ou atividade preferida do(a) paciente?
+09:15:32     (68/117) NÃO ENCONTRADA: Comportamento – O(a) paciente gosta de música? Se sim, qual estilo e música preferidos?
+09:15:43     (69/117) NÃO ENCONTRADA: Comportamento – Como o(a) paciente reage diante de situações novas?
+09:15:44     (70/117) + Hábitos nocivos – O(a) paciente faz uso de:
+09:15:46     (71/117) + Hábitos nocivos – O(a) paciente tem o hábito de morder objetos? Se sim, quais?
+09:15:48     (72/117) + Hábitos nocivos – O(a) paciente tem o hábito de roer as unhas?
+09:15:50     (73/117) + Hábitos nocivos – O(a) paciente apresenta comportamentos de autoagressão? Se sim, quais?
+09:15:52     (74/117) + Hábitos nocivos – O(a) paciente apresenta episódios frequentes de vômito?
+09:15:54     (75/117) + Hábitos nocivos – O(a) paciente range os dentes frequentemente?
+09:15:56     (76/117) + Dieta – O(a) paciente consegue mastigar os alimentos?
+09:15:58     (77/117) + Dieta – O(a) paciente consegue engolir os alimentos?
+09:16:00     (78/117) + Dieta – O(a) paciente consegue se alimentar sozinho(a)?
+09:16:02     (79/117) + Dieta – Qual é a consistência dos alimentos ingeridos pelo(a) paciente?
+09:16:04     (80/117) + Dieta – Qual é o alimento mais consumido pelo(a) paciente?
+09:16:06     (81/117) + Dieta – O(a) paciente prefere alimentos doces ou salgados?
+09:16:08     (82/117) + Dieta – O(a) paciente ingere líquidos com frequência? Se sim, quais?
+09:16:10     (83/117) + Dieta – O(a) paciente acorda durante a noite para se alimentar? Se sim, o que costuma comer?
+09:16:12     (84/117) + História Odontológica - Queixa principal
+09:16:14     (85/117) + História Odontológica - Permitiu o tratamento?
+09:16:16     (86/117) + História Odontológica - Concluiu o tratamento?
+09:16:18     (87/117) + História Odontológica - Foi submetido à anestesia local para tratamento odontológico?
+09:16:20     (88/117) + História Odontológica - Teve alguma reação à anestesia? Qual?
+09:16:22     (89/117) + História Odontológica - Já foi submetido a tratamento odontológico com anestesia geral? Quando? Onde? Por quê?
+09:16:24     (90/117) + Recebeu aplicação tópica de flúor?
+09:16:26     (91/117) + História Odontológica - Possui aftas frequentes?
+09:16:27     (92/117) + História Odontológica - Possui herpes frequente?
+09:16:29     (93/117) + História Odontológica - Sofreu algum trauma nos dentes anteriores? Se sim, quando?
+09:16:31     (94/117) + Quando foi sua última visita ao dentista?
+09:16:33     (95/117) + Com que frequência realiza a escovação dental?
+09:16:35     (96/117) + História Odontológica - O que dificulta a escovação?
+09:16:37     (97/117) + Com que frequência utiliza fio dental?
+09:16:39     (98/117) + Necessita de ajuda para realizar a higiene bucal?
+09:16:41     (99/117) + Quem é o responsável pela higiene bucal?
+09:16:43     (100/117) + Avaliação Bucal - Diastemas (espaços entre os dentes)?
+09:16:45     (101/117) + Avaliação Bucal - Presença de aparelho ortodôntico?
+09:16:47     (102/117) + Avaliação Bucal - Presença de prótese dental?
+09:16:49     (103/117) + Avaliação Bucal - Presença de dente supranumerário?
+09:16:51     (104/117) + Avaliação Bucal - Presença de agenesia dental (ausência congênita de dente)?
+09:16:53     (105/117) + Avaliação Bucal - Tipo de dentição:
+09:16:55     (106/117) + Avaliação Bucal - Presença de halitose?
+09:16:57     (107/117) + Avaliação Bucal - Condição da higiene oral:
+09:16:59     (108/117) + Presença de tártaro?
+09:17:01     (109/117) + Presença de mobilidade dental?
+09:17:03     (110/117) + Avaliação Bucal - Tipo de respiração:
+09:17:05     (111/117) + Avaliação Bucal - Estado geral da mucosa oral:
+09:17:07     (112/117) + Avaliação Bucal - Classificação da oclusão:
+09:17:09     (113/117) + Avaliação Bucal - Condição da língua:
+09:17:11     (114/117) + Avaliação Bucal - Condição do palato duro:
+09:17:13     (115/117) + Condição dos freios (labial e lingual):
+09:17:15     (116/117) + Avaliação Bucal - Condição da musculatura orofacial:
+09:17:17     (117/117) + Avaliação Bucal - Outras observações:
+09:17:24   Salvo com 53 pergunta(s). (https://app.clinicanasnuvens.com.br/anamnese)
+09:17:24   Média 155.4s/questionário — ETA 2.6 min
+09:17:24 
+[13/13] Anamnese Triagem Geral (35 perguntas)
+09:17:26   Nome do modelo preenchido.
+09:17:37     (1/35) NÃO ENCONTRADA: Queixa principal:
+09:17:47     (2/35) NÃO ENCONTRADA: Atualmente tem algum problema de saúde? (Pressão alta, diabete, osteoporose, problemas de coração, ou do sangue, anemia, etc.)?
+09:17:48     (3/35) + Algum outro problema de saúde para o qual faz acompanhamento médico? Sim Não
+09:17:59     (4/35) NÃO ENCONTRADA: Toma algum medicamento (seja com receita ou sem receita médica)?
+09:18:09     (5/35) NÃO ENCONTRADA: Está tomando algum medicamento para afinar o sangue (anticoagulante)?
+09:18:20     (6/35) NÃO ENCONTRADA: Toma algum medicamento para os ossos? (Cálcio, Alendronato, Forteo, etc.)
+09:18:30     (7/35) NÃO ENCONTRADA: É alérgico a algum medicamento, cosmético, alimento ou anestesia?
+09:18:40     (8/35) NÃO ENCONTRADA: Já sofreu alguma cirurgia hospitalar?
+09:18:50     (9/35) NÃO ENCONTRADA: Tem ou já teve algum tipo de câncer?
+09:19:01     (10/35) NÃO ENCONTRADA: Tem ou teve alguma doença infecciosa e/ou contagiosa? (Hepatite, AIDS, DSTs, tuberculose, HPV ...)?
+09:19:11     (11/35) NÃO ENCONTRADA: É portador (a) de necessidades especiais?
+09:19:21     (12/35) NÃO ENCONTRADA: Você faz uso de cigarro ou outros produtos derivados do tabaco?
+09:19:31     (13/35) NÃO ENCONTRADA: Já fumou alguma vez na vida?
+09:19:41     (14/35) NÃO ENCONTRADA: Toma bebida alcoólica?
+09:19:52     (15/35) NÃO ENCONTRADA: qual (is) tipo (s)? (Cerveja, cachaça, vinho, etc.)
+09:20:02     (16/35) NÃO ENCONTRADA: Quantas vezes por semana bebe?
+09:20:12     (17/35) NÃO ENCONTRADA: Usa drogas?
+09:20:22     (18/35) NÃO ENCONTRADA: Aperta ou range os dentes?
+09:20:33     (19/35) NÃO ENCONTRADA: Possui o hábito de morder os lábios, bochechas, unhas ou objetos?
+09:20:43     (20/35) NÃO ENCONTRADA: Sente dor ou dificuldade ao abrir a boca?
+09:20:53     (21/35) NÃO ENCONTRADA: Sente dores ou dificuldades durante a mastigação?
+09:21:03     (22/35) NÃO ENCONTRADA: Sente dor nas áreas temporais, face, ATM, sinusite?
+09:21:14     (23/35) NÃO ENCONTRADA: Há sangramento gengival frequente?
+09:21:24     (24/35) NÃO ENCONTRADA: Há manifestações frequentes de afta, herpes ou feridas na boca?
+09:21:34     (25/35) NÃO ENCONTRADA: Sente dor de dente?
+09:21:44     (26/35) NÃO ENCONTRADA: Tem sensibilidade a alimentos quentes?
+09:21:55     (27/35) NÃO ENCONTRADA: Tem sensibilidade a alimentos gelados?
+09:21:56     (28/35) + Sofreu trauma na região de face?
+09:22:07     (29/35) NÃO ENCONTRADA: Lesões bucais (mucosa, óssea, cárie, etc...)?
+09:22:17     (30/35) NÃO ENCONTRADA: Freio labial, lingual e bridas:
+09:22:27     (31/35) NÃO ENCONTRADA: Saúde Periodontal:
+09:22:38     (32/35) NÃO ENCONTRADA: Cálculo/retração gengival visível?
+09:22:48     (33/35) NÃO ENCONTRADA: Mobilidade dentária:
+09:22:58     (34/35) NÃO ENCONTRADA: Ardência/queimação em boca?
+09:23:08     (35/35) NÃO ENCONTRADA: Boca Seca?
+09:23:16   Salvo com 2 pergunta(s). (https://app.clinicanasnuvens.com.br/anamnese)
+09:23:16   Média 170.5s/questionário — ETA 0.0 min
+09:23:16 
+Cadastro concluído!

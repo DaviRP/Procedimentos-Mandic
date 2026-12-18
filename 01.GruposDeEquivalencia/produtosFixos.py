@@ -14,6 +14,9 @@ from selenium.webdriver.common.keys import Keys
 ARQUIVO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Template Procedimentos, Grupos e Produtos(CAMPINAS).xlsx")
 ABA = "Prodecimentos e Produtos"
 CLINICA = "CAMPINAS - GRUPO MANDIC"
+# Login do Clínica nas Nuvens (o app de Planos troca pelo login escolhido na tela)
+USUARIO = "mmerlo++++dpegoraro@bionexo.com"
+SENHA = "CNN@foguete"
 
 
 def _salvar_planilha(wb):
@@ -156,12 +159,12 @@ def executar():
         campo_email = wait.until(EC.presence_of_element_located(
             (By.XPATH, "/html/body/div[1]/div/div[2]/div[1]/div/div[3]/form/div[1]/input")
         ))
-        campo_email.send_keys("mmerlo++++dpegoraro@bionexo.com")
+        campo_email.send_keys(USUARIO)
         driver.find_element(By.XPATH, "/html/body/div[1]/div/div[2]/div[1]/div/div[3]/form/div[2]/button").click()
 
         campo_senha = wait.until(EC.element_to_be_clickable((By.ID, "password")))
         campo_senha.click()
-        campo_senha.send_keys("CNN@foguete")
+        campo_senha.send_keys(SENHA)
         driver.find_element(By.XPATH, "/html/body/div[1]/div/div[2]/div[1]/div/div[4]/form/div[4]/button").click()
         time.sleep(5)
 
@@ -306,11 +309,13 @@ def executar():
 
 
 # Reinicia tudo do zero em caso de qualquer erro
-while True:
-    try:
-        executar()
-        break
-    except Exception as e:
-        print(f"\nERRO: {e}")
-        print("Reiniciando em 10 segundos...")
-        time.sleep(3)
+# (dentro do if: o app de Planos importa este arquivo sem rodar nada)
+if __name__ == "__main__":
+    while True:
+        try:
+            executar()
+            break
+        except Exception as e:
+            print(f"\nERRO: {e}")
+            print("Reiniciando em 10 segundos...")
+            time.sleep(3)

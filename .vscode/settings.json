@@ -1,3 +1,3 @@
 {
-    "python.defaultInterpreterPath": "C:\\Users\\dpegoraro\\AppData\\Local\\Programs\\Python\\Python312\\python.exe"
+    "python.defaultInterpreterPath": "${workspaceFolder}/datalake/Integração lake Mandic/.venv/bin/python"
 }

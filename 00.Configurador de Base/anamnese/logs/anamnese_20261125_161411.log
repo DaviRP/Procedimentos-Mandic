@@ -1,0 +1,27 @@
+16:14:11 13 questionário(s) a cadastrar na clínica 'RIO DE JANEIRO - GRUPO MANDIC'.
+16:14:11 Modo visível: a janela do Chrome vai abrir.
+16:14:14 Abrindo página de login...
+16:14:16 
+ERRO: Message: no such window: target window already closed
+from unknown error: web view not found
+  (Session info: chrome=158.0.8127.37)
+Stacktrace:
+0   chromedriver                        0x0000000102380484 chromedriver + 3081348
+1   chromedriver                        0x00000001026dba50 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 145276
+2   chromedriver                        0x00000001026c4dc8 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 51956
+3   chromedriver                        0x000000010273244c __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 500088
+4   chromedriver                        0x00000001027441a4 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 573136
+5   chromedriver                        0x00000001026c0e7c __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 35752
+6   chromedriver                        0x000000010270a1d8 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 335620
+7   chromedriver                        0x000000010234f448 chromedriver + 2880584
+8   chromedriver                        0x0000000102352708 chromedriver + 2893576
+9   chromedriver                        0x0000000102338c04 chromedriver + 2788356
+10  chromedriver                        0x0000000102352fd0 chromedriver + 2895824
+11  chromedriver                        0x000000010232c7a8 chromedriver + 2738088
+12  chromedriver                        0x000000010236ebf4 chromedriver + 3009524
+13  chromedriver                        0x000000010236ed54 chromedriver + 3009876
+14  chromedriver                        0x0000000102380134 chromedriver + 3080500
+15  libsystem_pthread.dylib             0x0000000187ef5cfc _pthread_start + 132
+16  libsystem_pthread.dylib             0x0000000187ef0ce8 thread_start + 4
+
+16:14:16 Reiniciando em 10 segundos...

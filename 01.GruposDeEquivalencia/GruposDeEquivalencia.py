@@ -21,9 +21,12 @@ from selenium.webdriver.common.keys import Keys
 ## Cadastrando grupo: Coping/Cilindro/Ucla/Tampa Proteção Básico — 834 produto(s)
 
 # Planilha única com uma aba por script (ver Template Procedimentos, Grupos e Produtos.xlsx)
-ARQUIVO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Template Procedimentos, Grupos e Produtos(Curitiba).xlsx")
+ARQUIVO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Template Procedimentos, Grupos e Produtos(Rio de Janeiro).xlsx")
 ABA = "Grupos de equivalência"
-CLINICA = "Curitiba - GRUPO MANDIC"
+CLINICA = "RIO DE JANEIRO - GRUPO MANDIC"
+# Login do Clínica nas Nuvens (o app de Planos troca pelo login escolhido na tela)
+USUARIO = "mmerlo++++dpegoraro@bionexo.com"
+SENHA = "CNN@foguete"
 URL_LISTA = "https://app.clinicanasnuvens.com.br/grupo-equivalencia/lista"
 
 PASTA = os.path.dirname(os.path.abspath(__file__))
@@ -89,7 +92,8 @@ def print(*args, sep=" ", end="\n", **kwargs):
             hora = f"{datetime.now():%H:%M:%S}"
             for linha in mensagem.split("\n"):
                 if linha:
-                    log_arquivo.write(f"{hora} {re.sub(r'\033\[[0-9;?]*[A-Za-z]', '', linha)}\n")
+                    linha_limpa = re.sub(r'\033\[[0-9;?]*[A-Za-z]', '', linha)
+                    log_arquivo.write(f"{hora} {linha_limpa}\n")
             log_arquivo.flush()
         if not painel_ativo:
             builtins.print(mensagem, end=end, **kwargs)
@@ -422,12 +426,12 @@ def abrir_sessao():
         campo_email = wait.until(EC.presence_of_element_located(
             (By.XPATH, "/html/body/div[1]/div/div[2]/div[1]/div/div[3]/form/div[1]/input")
         ))
-        campo_email.send_keys("mmerlo++++dpegoraro@bionexo.com")
+        campo_email.send_keys(USUARIO)
         driver.find_element(By.XPATH, "/html/body/div[1]/div/div[2]/div[1]/div/div[3]/form/div[2]/button").click()
 
         campo_senha = wait.until(EC.element_to_be_clickable((By.ID, "password")))
         campo_senha.click()
-        campo_senha.send_keys("CNN@foguete")
+        campo_senha.send_keys(SENHA)
         driver.find_element(By.XPATH, "/html/body/div[1]/div/div[2]/div[1]/div/div[4]/form/div[4]/button").click()
         time.sleep(5)
 

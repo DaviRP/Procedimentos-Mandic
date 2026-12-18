@@ -2,7 +2,7 @@
 
 Converte orçamentos do sistema antigo em planos de tratamento e cadastra/autoriza esses planos no Clínica nas Nuvens.
 
-Também tem a tela **Agendamentos**, que coleta as agendas do OdontoSig para um banco de agendamentos (veja abaixo).
+Também tem a tela **Agendamentos**, que coleta as agendas do OdontoSig para um banco de agendamentos, e a tela **Grupos e procedimentos**, que roda os robôs da pasta `01.GruposDeEquivalencia` (veja abaixo).
 
 ## Como abrir
 
@@ -21,6 +21,8 @@ Dois cliques em `Abrir App Planos.command`. Na primeira vez, ele cria o `.venv` 
 │   ├── agendamentos.py       tela Agendamentos: banco de agendamentos, coleta e integração
 │   ├── cnn_agenda.py         robô que agenda no Clínica nas Nuvens (um jeito por Tipo)
 │   ├── odontosig.py          robô que lê as agendas do OdontoSig
+│   ├── ferramentas.py        tela Grupos e procedimentos: roda os robôs da pasta 01
+│   ├── rodar_ferramenta.py   abre um robô da pasta 01 com o login/clínica/planilha da tela
 │   └── web/index.html
 ├── scripts/                    robôs avulsos, rodados à mão (fora do app)
 │   ├── Autorizador de plano_headless.py
@@ -43,7 +45,7 @@ Dois cliques em `Abrir App Planos.command`. Na primeira vez, ele cria o `.venv` 
 
 ## Menu
 
-Rail de ícones à esquerda com os dois módulos: **Planos de tratamento** (Novo plano manual, Importar, Banco, Integrar e Catálogo) e **Agendamentos** (Coletar, Integrar, Resumo, Agendamentos no banco e Coletas). O painel ao lado mostra as telas do módulo escolhido. Os badges do rail somam as pendências do módulo. A busca (Ctrl/⌘ + K) procura nos dois módulos. O painel pode ser recolhido, e o app lembra a escolha. Pelo teclado: Tab, ↑/↓ entre itens, → entra no painel, Esc volta.
+Rail de ícones à esquerda com três módulos: **Planos de tratamento** (Novo plano manual, Importar, Banco, Integrar e Catálogo), **Agendamentos** (Coletar, Integrar, Resumo, Agendamentos no banco e Coletas) e **Grupos e procedimentos** (Cadastrar, Atualizar, Vincular, Produtos fixos e Excluir). O painel ao lado mostra as telas do módulo escolhido. Os badges do rail somam as pendências do módulo. A busca (Ctrl/⌘ + K) procura em todos os módulos. O painel pode ser recolhido, e o app lembra a escolha. Pelo teclado: Tab, ↑/↓ entre itens, → entra no painel, Esc volta.
 
 Cada item da Agenda é uma tela própria: `#agendamentos/coletar`, `/linhas` (revisar e aprovar), `/integrar`, `/resumo` e `/coletas`.
 
@@ -104,6 +106,25 @@ Falta: RADIOLOGIA.
 6. Horário inicial = Hora, final = Hora + 15 min; observação padrão + "Observações do OdontoSig: ..." → **Agendar**.
 
 O status é gravado logo depois de cada agendamento: `integrado`, `paciente não encontrado` ou `erro` (com o motivo em `Mensagem integração`). Linhas com status não são integradas de novo; para tentar outra vez, apague o status no banco. Se o sistema mostrar um aviso ao agendar (horário ocupado, por exemplo), o robô não confirma nada: marca `erro` com o texto do aviso.
+
+## Grupos e procedimentos
+
+Roda pelo app os robôs da pasta `../01.GruposDeEquivalencia`, com a **planilha**, a **clínica** e o **login** escolhidos na tela (os logins salvos na tela Integrar aparecem aqui). Cada robô tem a sua tela (`#grupos/<ferramenta>`):
+
+| Tela | Script | Aba da planilha | Coluna de andamento |
+|---|---|---|---|
+| Cadastrar grupos | `GruposDeEquivalencia.py` | Grupos de equivalência | Status |
+| Atualizar grupos | `AtualizarGruposDeEquivalencia.py` | Grupo de equivalencia | Atualização |
+| Vincular grupos | `vincularGruposDeEquivalencia.py` | Procedimentos e Grupos | Status |
+| Produtos fixos | `produtosFixos.py` | Procedimentos e Produtos | Status |
+| Excluir grupos | `deletarGruposEquivalencia.py` | (não usa) | — |
+
+- **Planilha:** qualquer "Template Procedimentos…" de `dados/catalogos`, `dados/planilhas`, `dados` ou da pasta 01. A aba é achada sem depender de acento, maiúsculas e plural. O quadro "Na planilha" mostra quantos grupos/procedimentos já foram feitos e quantos faltam, pela mesma regra que o robô usa para pular.
+- **Como roda:** cada robô roda num processo próprio (`rodar_ferramenta.py`), que importa o script sem mudar nada nele e troca só as constantes do topo (`ARQUIVO`, `ABA`, `CLINICA`, `USUARIO`, `SENHA`, `HEADLESS`, `NUM_NAVEGADORES`, limite). Rodar o script sozinho, fora do app, continua igual.
+- **Um robô por vez:** todos gravam na mesma planilha. Com a planilha aberta no Excel, o app não deixa iniciar.
+- **Parar:** termina o item atual e grava na planilha (como Ctrl+C no terminal). Se não parar, **Forçar parada** fecha o robô e os navegadores na hora.
+- **Excluir grupos:** pede o nome da clínica digitado de novo. Não pode ser desfeito: comece com limite 1.
+- O pacote do `empacotar.py` não leva a pasta 01; nessas telas aparece "Script não encontrado".
 
 ## Segurança do banco
 

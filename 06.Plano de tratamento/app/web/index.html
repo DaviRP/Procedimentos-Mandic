@@ -645,6 +645,8 @@
   /* ── Tela Agendamentos ── */
   .ag-tela > .painel + .painel { margin-top: 20px; }
   #agi-log { height: 260px; margin-top: 0; }
+  .gr-status { display: flex; flex-wrap: wrap; gap: 6px; }
+  #tela-grupos .log { height: 46vh; min-height: 280px; }
   .ag-grade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 20px; align-items: start; }
   .ag-campos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 12px; }
   #tela-agendamentos input[type=date], #tela-agendamentos input[type=text], #tela-agendamentos input[type=search] {
@@ -696,6 +698,8 @@
   <symbol id="i-lista" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
   <symbol id="i-grafico" viewBox="0 0 24 24"><path d="M12 20V10M18 20V4M6 20v-4"/></symbol>
   <symbol id="i-historico" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+  <symbol id="i-grupos" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></symbol>
+  <symbol id="i-lixo" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/></symbol>
 </svg>
 
 <div class="app" id="app">
@@ -705,6 +709,7 @@
     <div role="tablist" aria-orientation="vertical" aria-label="Módulos" id="rail-tabs">
       <button type="button" class="rail-btn" role="tab" id="tab-planos" data-modulo="planos" aria-selected="false" aria-controls="painel-nav" aria-label="Planos de tratamento" tabindex="-1"><svg class=" ico" aria-hidden="true"><use href="#i-planos"/></svg><span class="rail-badge" id="rail-badge-planos" hidden></span><span class="ponto-menu" id="menu-rodando"></span><span class="dica" aria-hidden="true">Planos de tratamento</span></button>
       <button type="button" class="rail-btn" role="tab" id="tab-agenda" data-modulo="agenda" aria-selected="false" aria-controls="painel-nav" aria-label="Agendamentos" tabindex="-1"><svg class=" ico" aria-hidden="true"><use href="#i-agenda"/></svg><span class="rail-badge" id="rail-badge-agenda" hidden></span><span class="ponto-menu" id="menu-coletando"></span><span class="dica" aria-hidden="true">Agendamentos</span></button>
+      <button type="button" class="rail-btn" role="tab" id="tab-grupos" data-modulo="grupos" aria-selected="false" aria-controls="painel-nav" aria-label="Grupos e procedimentos" tabindex="-1"><svg class=" ico" aria-hidden="true"><use href="#i-grupos"/></svg><span class="ponto-menu" id="menu-ferramenta"></span><span class="dica" aria-hidden="true">Grupos e procedimentos</span></button>
     </div>
     <div class="rail-usuario" id="rail-usuario" role="img" aria-label="Usuário"><span id="rail-iniciais" aria-hidden="true">?</span><span class="status" id="rail-status"></span><span class="dica" id="rail-usuario-dica" aria-hidden="true">Usuário</span></div>
   </nav>
@@ -738,6 +743,16 @@
         <li class="nav-grupo" aria-hidden="true">Consulta</li>
         <li><a class="nav-item" href="#agendamentos/resumo" data-tela="agendamentos"><svg class="nav-icone ico" aria-hidden="true"><use href="#i-grafico"/></svg><span class="nav-txt">Resumo do banco</span></a></li>
         <li><a class="nav-item" href="#agendamentos/coletas" data-tela="agendamentos"><svg class="nav-icone ico" aria-hidden="true"><use href="#i-historico"/></svg><span class="nav-txt">Coletas feitas</span></a></li>
+      </ul>
+      <ul class="nav-lista" data-modulo="grupos" data-titulo="Grupos e procedimentos" hidden>
+        <li class="nav-grupo" aria-hidden="true">Grupos de equivalência</li>
+        <li><a class="nav-item" href="#grupos/cadastrar" data-tela="grupos"><span class="passo-menu" aria-hidden="true">1</span><span class="nav-txt">Cadastrar grupos<small>Grupos novos com os produtos</small></span></a></li>
+        <li><a class="nav-item" href="#grupos/atualizar" data-tela="grupos"><span class="passo-menu" aria-hidden="true">2</span><span class="nav-txt">Atualizar grupos<small>Produtos novos em grupos que já existem</small></span></a></li>
+        <li class="nav-grupo" aria-hidden="true">Procedimentos</li>
+        <li><a class="nav-item" href="#grupos/vincular" data-tela="grupos"><span class="passo-menu" aria-hidden="true">3</span><span class="nav-txt">Vincular grupos<small>Grupos e quantidades em cada procedimento</small></span></a></li>
+        <li><a class="nav-item" href="#grupos/produtos" data-tela="grupos"><span class="passo-menu" aria-hidden="true">4</span><span class="nav-txt">Produtos fixos<small>Produtos em cada procedimento</small></span></a></li>
+        <li class="nav-grupo" aria-hidden="true">Cuidado</li>
+        <li><a class="nav-item" href="#grupos/excluir" data-tela="grupos"><svg class="nav-icone ico" aria-hidden="true"><use href="#i-lixo"/></svg><span class="nav-txt">Excluir grupos<small>Apaga os grupos de uma clínica</small></span></a></li>
       </ul>
       <ul class="nav-lista" id="nav-resultados" hidden></ul>
       <span class="sr-only" id="nav-anuncio" aria-live="polite"></span>
@@ -1097,6 +1112,76 @@
         </div>
         <div class="tabela-wrap"><table id="tabela-catalogo"></table></div>
       </section>
+    </section>
+
+    <!-- ── Grupos e procedimentos (scripts da pasta 01.GruposDeEquivalencia) ── -->
+    <section class="tela" id="tela-grupos" hidden>
+      <div class="titulo-tela">
+        <div>
+          <h2 id="gr-titulo">Cadastrar grupos</h2>
+          <p id="gr-descricao"></p>
+        </div>
+        <div class="acoes-tela"><button class="btn" id="gr-abrir-planilha">Abrir planilha</button></div>
+      </div>
+      <div class="explica alerta" id="gr-aviso" hidden></div>
+
+      <div class="ag-grade">
+        <section class="painel">
+          <h3>O que rodar</h3>
+          <p class="sub" id="gr-sub">O robô lê a planilha, faz o trabalho no Clínica nas Nuvens e marca o andamento nela: rodar de novo continua de onde parou.</p>
+          <div class="campo" id="gr-campo-planilha">
+            <label for="gr-planilha">Planilha</label>
+            <select id="gr-planilha"></select>
+          </div>
+          <div class="campo">
+            <label for="gr-clinica">Clínica</label>
+            <select id="gr-clinica"><option value="">Escolha a clínica</option></select>
+          </div>
+          <div class="campo" id="gr-campo-salvo" hidden>
+            <label for="gr-login-salvo">Login salvo</label>
+            <select id="gr-login-salvo"></select>
+          </div>
+          <div class="ag-campos">
+            <div class="campo"><label for="gr-usuario">Usuário do Clínica nas Nuvens</label><input type="email" id="gr-usuario" autocomplete="username"></div>
+            <div class="campo"><label for="gr-senha">Senha</label><input type="password" id="gr-senha" autocomplete="current-password"></div>
+          </div>
+          <div class="ag-campos">
+            <div class="campo" id="gr-campo-navegadores"><label for="gr-navegadores">Navegadores ao mesmo tempo</label>
+              <select id="gr-navegadores"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+            <div class="campo" id="gr-campo-limite"><label for="gr-limite" id="gr-rotulo-limite">Limite</label>
+              <input type="number" id="gr-limite" min="1" placeholder="Todos"></div>
+          </div>
+          <div class="campo" id="gr-campo-confirmar" hidden>
+            <label for="gr-confirmar">Para confirmar, digite o nome da clínica</label>
+            <input type="text" id="gr-confirmar" autocomplete="off" placeholder="ex.: CURITIBA - GRUPO MANDIC">
+          </div>
+          <label class="ag-check" id="gr-chave-headless"><input type="checkbox" id="gr-headless" checked> Rodar sem abrir o Chrome</label>
+          <div class="ag-acoes">
+            <button class="btn primario" id="gr-iniciar">▶ Iniciar</button>
+            <button class="btn perigo" id="gr-parar" hidden>■ Parar</button>
+            <button class="btn" id="gr-forcar" hidden title="Encerra o robô e os navegadores na hora, sem terminar o item atual">Forçar parada</button>
+          </div>
+          <p class="sub" id="gr-status" style="margin:10px 0 0">Nenhum robô rodando.</p>
+        </section>
+
+        <div>
+          <section class="painel" id="gr-painel-planilha">
+            <h3 id="gr-h-planilha">Na planilha</h3>
+            <p class="sub" id="gr-planilha-info"></p>
+            <div class="ag-numeros">
+              <div><b id="gr-n-itens">–</b><span id="gr-r-itens">grupos</span></div>
+              <div><b id="gr-n-feitos">–</b><span>concluídos</span></div>
+              <div><b id="gr-n-pendentes">–</b><span>pendentes</span></div>
+              <div><b id="gr-n-linhas">–</b><span>linhas</span></div>
+            </div>
+            <div class="gr-status" id="gr-status-lista"></div>
+          </section>
+          <section class="painel">
+            <h3>Andamento</h3>
+            <div class="log" id="gr-log"><span class="vazio">O registro do robô aparece aqui.</span></div>
+          </section>
+        </div>
+      </div>
     </section>
 
     <!-- ── Agendamentos (coleta do OdontoSig) ─────────────────────────── -->
@@ -1470,9 +1555,11 @@ function atualizarCatalogo(catalogo) {
     el.innerHTML = nome ? `${esc(nome)} <a href="#catalogo">trocar</a>` : `Nenhum catálogo carregado. <a href="#catalogo">Carregar</a>`;
   }
   if (primeira && !nome) {
-    // Agendamentos não usa o catálogo: quem abriu direto nessa tela continua nela
-    if (!location.hash.startsWith("#agendamentos")) location.hash = "#catalogo";
-    toast("Carregue o catálogo de procedimentos, grupos e produtos para começar.");
+    // Agendamentos e Grupos não usam o catálogo do app: quem abriu direto nessas telas continua nelas
+    if (!/^#(agendamentos|grupos)/.test(location.hash)) {
+      location.hash = "#catalogo";
+      toast("Carregue o catálogo de procedimentos, grupos e produtos para começar.");
+    }
   }
   if (primeira || mudou) {
     estado.procedimentos = [];
@@ -3296,6 +3383,173 @@ $("#ag-f-busca").addEventListener("keydown", (e) => { if (e.key === "Enter") $("
 $("#ag-inicio").value = $("#ag-fim").value = hojeISO();
 agAtualizarEstado();
 
+// ── Grupos e procedimentos (robôs da pasta 01.GruposDeEquivalencia) ──────
+// Cada item do menu é uma tela: #grupos/<ferramenta>. Um robô por vez (todos gravam na mesma planilha).
+const gr = { secao: "cadastrar", logDesde: 0, ferramentas: {}, rodandoAntes: false, selectsMontados: false };
+const grVisivel = () => !$("#tela-grupos").hidden;
+const grAtual = () => gr.ferramentas[gr.secao];
+const GR_SELO = { cadastrado: "ok", adicionado: "ok", "já existia": "ok", pendente: "pendente", erro: "erro" };
+
+function grMostrar(secao) {
+  gr.secao = secao || "cadastrar";
+  grAplicar();
+  grAtualizar();
+}
+
+// Mostra só os campos que a ferramenta aberta usa
+function grAplicar() {
+  const f = grAtual();
+  if (!f) return;
+  $("#gr-titulo").textContent = f.nome;
+  $("#gr-descricao").textContent = f.descricao;
+  const usaPlanilha = !!f.aba;
+  $("#gr-campo-planilha").hidden = !usaPlanilha;
+  $("#gr-painel-planilha").hidden = !usaPlanilha;
+  $("#gr-abrir-planilha").hidden = !usaPlanilha;
+  $("#gr-sub").textContent = usaPlanilha
+    ? `O robô lê a aba “${gr.planilha?.resumo?.[gr.secao]?.aba || f.aba}”, faz o trabalho no Clínica nas Nuvens e marca a coluna ${f.coluna} da planilha: rodar de novo continua de onde parou.`
+    : "Não usa planilha: trabalha direto na lista de grupos da clínica escolhida.";
+  $("#gr-campo-navegadores").hidden = !f.opcoes.includes("navegadores");
+  $("#gr-campo-limite").hidden = !f.opcoes.includes("limite");
+  $("#gr-rotulo-limite").textContent = f.perigosa ? "Excluir no máximo (grupos)" : "Limite de grupos";
+  $("#gr-chave-headless").hidden = !f.opcoes.includes("headless");
+  $("#gr-campo-confirmar").hidden = !f.perigosa;
+  $("#gr-r-itens").textContent = f.item === "procedimento" ? "procedimentos" : "grupos";
+  $("#gr-iniciar").textContent = f.perigosa ? "Excluir grupos" : "▶ Iniciar";
+  $("#gr-iniciar").classList.toggle("perigo", f.perigosa);
+  $("#gr-iniciar").classList.toggle("primario", !f.perigosa);
+  const avisos = [];
+  if (!f.disponivel) avisos.push(`<b>Script não encontrado.</b> Esta ferramenta usa os scripts da pasta ${esc(gr.pasta)}, que não está neste computador.`);
+  if (f.perigosa) avisos.push("<b>A exclusão não pode ser desfeita.</b> Rode primeiro com limite 1 e confira a clínica escolhida.");
+  if (usaPlanilha && gr.planilha?.aberta_no_excel) avisos.push("<b>A planilha está aberta no Excel.</b> Feche antes de rodar: o robô grava o andamento nela.");
+  $("#gr-aviso").innerHTML = avisos.join("<br>");
+  $("#gr-aviso").hidden = !avisos.length;
+  grPintarResumo();
+}
+
+function grPintarResumo() {
+  const f = grAtual(), p = gr.planilha;
+  const r = p?.resumo?.[gr.secao];
+  const fmt = (n) => (n ?? "–").toLocaleString("pt-BR");
+  $("#gr-planilha-info").textContent = !p ? "Escolha a planilha." : p.erro || r?.erro || (r ? `Aba “${r.aba}” · coluna ${f.coluna}` : "");
+  for (const k of ["itens", "feitos", "pendentes", "linhas"]) $("#gr-n-" + k).textContent = r && !r.erro ? fmt(r[k]) : "–";
+  $("#gr-status-lista").innerHTML = r && r.status ? Object.entries(r.status).map(([s, n]) =>
+    `<span class="selo ${GR_SELO[s] || "alerta"}">${esc(s)}: <b>${n.toLocaleString("pt-BR")}</b></span>`).join("") : "";
+}
+
+function grMontarSelects(e) {
+  if (gr.selectsMontados) return;
+  gr.selectsMontados = true;
+  for (const c of e.clinicas) $("#gr-clinica").add(new Option(c, c));
+  const clinica = lembrado("gr-clinica");
+  if (clinica && e.clinicas.includes(clinica)) $("#gr-clinica").value = clinica;
+}
+
+function grMontarPlanilhas(lista, ativo) {
+  const sel = $("#gr-planilha"), atual = sel.value || lembrado("gr-planilha") || ativo || "";
+  const chave = lista.map((c) => c.caminho).join("|");
+  if (sel.dataset.chave === chave) return;
+  sel.dataset.chave = chave;
+  sel.innerHTML = lista.map((c) => `<option value="${esc(c.caminho)}">${esc(c.nome)} · ${esc(c.pasta)} (${esc(c.modificado)})</option>`).join("")
+    || `<option value="">Nenhuma planilha “Template Procedimentos…” encontrada</option>`;
+  sel.value = lista.some((c) => c.caminho === atual) ? atual : (lista.some((c) => c.caminho === ativo) ? ativo : (lista[0]?.caminho || ""));
+}
+
+async function grAtualizar() {
+  clearTimeout(gr.timer);
+  try {
+    const planilha = $("#gr-planilha").value || lembrado("gr-planilha") || "";
+    const e = await api(`/api/ferramentas/estado?log_desde=${gr.logDesde}&planilha=${encodeURIComponent(planilha)}`);
+    gr.pasta = e.pasta;
+    gr.ferramentas = Object.fromEntries(e.ferramentas.map((f) => [f.chave, f]));
+    grMontarSelects(e);
+    grMontarPlanilhas(e.planilhas, e.catalogo_ativo);
+    // Primeira chamada sem planilha escolhida: a resposta não traz o resumo, pede de novo já com ela
+    if (!e.planilha && $("#gr-planilha").value && !gr.pediuDeNovo) { gr.pediuDeNovo = true; return grAtualizar(); }
+    gr.planilha = e.planilha;
+    const novas = e.log.filter(([n]) => n > gr.logDesde);  // duas consultas ao mesmo tempo não repetem linhas
+    if (novas.length) {
+      const box = $("#gr-log");
+      const noFim = box.scrollTop + box.clientHeight >= box.scrollHeight - 30;
+      if (box.querySelector(".vazio")) box.innerHTML = "";
+      box.insertAdjacentHTML("beforeend", novas.map(([, hora, texto]) => pintarLinhaLog(hora, texto)).join(""));
+      gr.logDesde = novas[novas.length - 1][0];
+      if (noFim) box.scrollTop = box.scrollHeight;
+    }
+    const x = e.execucao, nomeRodando = gr.ferramentas[x.ferramenta]?.nome || "";
+    $("#gr-iniciar").disabled = x.rodando;
+    $("#gr-parar").hidden = !x.rodando || x.parando;
+    $("#gr-forcar").hidden = !x.rodando || !x.parando;
+    $("#menu-ferramenta").classList.toggle("ativo", x.rodando);
+    $("#gr-status").textContent = x.rodando
+      ? `${nomeRodando} rodando em ${x.clinica} desde ${new Date(x.inicio * 1000).toLocaleTimeString("pt-BR")}`
+        + (x.parando ? " · parando (termina o item atual)…" : "")
+      : (x.mensagem || "Nenhum robô rodando.");
+    if (gr.rodandoAntes && !x.rodando) toast(x.mensagem, x.codigo !== 0 && !x.parando);
+    gr.rodandoAntes = x.rodando;
+    grAplicar();
+  } catch (err) {
+    if (estado.fechado) return;
+  } finally {
+    clearTimeout(gr.timer);
+    if (!estado.fechado) gr.timer = setTimeout(grAtualizar, gr.rodandoAntes || grVisivel() ? 2000 : 8000);
+  }
+}
+
+async function grCarregarLogins() {
+  let c;
+  try { c = await api("/api/credenciais"); } catch (err) { return; }
+  $("#gr-campo-salvo").hidden = !c.logins.length;
+  $("#gr-login-salvo").innerHTML = c.logins.map((u) => `<option value="${esc(u)}">${esc(u)}</option>`).join("") +
+    `<option value="">Outro login (digitar)</option>`;
+  $("#gr-login-salvo").value = c.logins.includes(c.ultimo) ? c.ultimo : (c.logins[0] || "");
+  if ($("#gr-login-salvo").value) await grUsarLogin($("#gr-login-salvo").value);
+}
+async function grUsarLogin(usuario) {
+  if (!usuario) { $("#gr-usuario").value = ""; $("#gr-senha").value = ""; $("#gr-usuario").focus(); return; }
+  try {
+    const r = await agPost("/api/credenciais/usar", { usuario });
+    $("#gr-usuario").value = r.usuario;
+    $("#gr-senha").value = r.senha;
+  } catch (err) { toast(err.message, true); }
+}
+
+$("#gr-login-salvo").addEventListener("change", (e) => grUsarLogin(e.target.value));
+$("#gr-clinica").addEventListener("change", (e) => lembrar("gr-clinica", e.target.value));
+$("#gr-planilha").addEventListener("change", (e) => { lembrar("gr-planilha", e.target.value); gr.planilha = null; grPintarResumo(); grAtualizar(); });
+$("#gr-abrir-planilha").addEventListener("click", () =>
+  agPost("/api/ferramentas/abrir-planilha", { caminho: $("#gr-planilha").value }).catch((err) => toast(err.message, true)));
+$("#gr-iniciar").addEventListener("click", async () => {
+  const f = grAtual(), clinica = $("#gr-clinica").value;
+  if (!clinica) { toast("Escolha a clínica.", true); $("#gr-clinica").focus(); return; }
+  const limite = $("#gr-campo-limite").hidden ? "" : $("#gr-limite").value;
+  const r = gr.planilha?.resumo?.[gr.secao];
+  const quanto = f.perigosa ? (limite ? `até ${limite} grupo(s)` : "TODOS os grupos de equivalência")
+    : (r && !r.erro ? `${plural(r.pendentes, f.item + " pendente", f.item + "s pendentes")}` : "os itens pendentes da planilha");
+  const pergunta = f.perigosa ? `EXCLUIR ${quanto} da clínica ${clinica}? Isto não pode ser desfeito.`
+    : `${f.nome}: rodar ${quanto} em ${clinica}?`;
+  if (!confirm(pergunta)) return;
+  try {
+    await agPost("/api/ferramentas/iniciar", {
+      ferramenta: gr.secao, planilha: $("#gr-planilha").value, clinica,
+      usuario: $("#gr-usuario").value.trim(), senha: $("#gr-senha").value,
+      navegadores: $("#gr-navegadores").value, limite, headless: $("#gr-headless").checked,
+      confirmacao: $("#gr-confirmar").value,
+    });
+    $("#gr-confirmar").value = "";
+    gr.rodandoAntes = true;
+    toast(`${f.nome}: robô iniciado.`);
+    grAtualizar();
+  } catch (err) { toast(err.message, true); }
+});
+$("#gr-parar").addEventListener("click", () => agPost("/api/ferramentas/parar").then(grAtualizar).catch((err) => toast(err.message, true)));
+$("#gr-forcar").addEventListener("click", () => {
+  if (!confirm("Encerrar o robô e os navegadores agora? O item em andamento pode ficar pela metade no sistema.")) return;
+  agPost("/api/ferramentas/parar", { forcar: true }).then(grAtualizar).catch((err) => toast(err.message, true));
+});
+grCarregarLogins();
+grAtualizar();
+
 // ── Menu: rail de módulos + painel com as telas do módulo ───────────────
 const nav = { modulo: "planos", buscando: false };
 const navListas = () => [...document.querySelectorAll("#menu .nav-lista[data-modulo]")];
@@ -3441,7 +3695,7 @@ function navEspelhar() {
   const espelho = (badge, n) => { $(badge).hidden = !n; $(badge).textContent = n > 99 ? "99+" : n.toLocaleString("pt-BR"); };
   espelho("#rail-badge-planos", num("#badge-banco") + num("#badge-integrar"));
   espelho("#rail-badge-agenda", num("#badge-agendamentos") + num("#badge-ag-revisar"));
-  const rodando = $("#menu-rodando").classList.contains("ativo") || $("#menu-coletando").classList.contains("ativo");
+  const rodando = ["#menu-rodando", "#menu-coletando", "#menu-ferramenta"].some((id) => $(id).classList.contains("ativo"));
   $("#rail-status").classList.toggle("ativo", rodando);
   const texto = (navLogin || "Nenhum login salvo") + " · " + (rodando ? "robô rodando" : "robô parado");
   $("#rail-usuario-dica").textContent = texto;
@@ -3449,7 +3703,7 @@ function navEspelhar() {
 }
 // Observa só os badges e pontos que o resto do app atualiza (não o rail, que é escrito aqui)
 const navObservador = new MutationObserver(navEspelhar);
-for (const id of ["#badge-banco", "#badge-integrar", "#badge-agendamentos", "#badge-ag-revisar", "#menu-rodando", "#menu-coletando"]) {
+for (const id of ["#badge-banco", "#badge-integrar", "#badge-agendamentos", "#badge-ag-revisar", "#menu-rodando", "#menu-coletando", "#menu-ferramenta"]) {
   navObservador.observe($(id), { attributes: true, attributeFilter: ["hidden", "class"], childList: true, characterData: true, subtree: true });
 }
 async function navCarregarUsuario() {
@@ -3468,7 +3722,7 @@ agiAtualizarBadge();
 // Rota = "#tela" ou "#tela/secao" (ex.: #agendamentos/integrar rola até a seção)
 function mostrarTela() {
   const [rota, secao] = location.hash.slice(1).split("/");
-  const tela = ["manual", "banco", "importar", "integrar", "catalogo", "agendamentos"].includes(rota) ? rota : "banco";
+  const tela = ["manual", "banco", "importar", "integrar", "catalogo", "agendamentos", "grupos"].includes(rota) ? rota : "banco";
   document.querySelectorAll(".tela").forEach((t) => (t.hidden = t.id !== "tela-" + tela));
   navMarcarAtivo(tela, secao);
   if (tela === "banco") carregarTabela();
@@ -3477,6 +3731,7 @@ function mostrarTela() {
   if (tela === "catalogo") carregarCatalogo();
   if (tela === "agendamentos") { agCarregarResumo().catch(() => {}); agCarregarLinhas().catch(() => {}); agiCarregarPendentes().catch(() => {}); }
   if (tela === "agendamentos") agMostrarSecao(secao);
+  if (tela === "grupos") grMostrar(secao);
   window.scrollTo(0, 0);
 }
 window.addEventListener("hashchange", mostrarTela);
